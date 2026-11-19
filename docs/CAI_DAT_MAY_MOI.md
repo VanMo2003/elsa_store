@@ -183,6 +183,34 @@ Gradle tự ghi IP Wi-Fi của máy tính vào app mỗi lần build. Đổi m�
 
 ---
 
+## Bước 6b — Nếu máy đã cài Android Studio / IntelliJ IDEA (chưa thiết lập gì)
+
+Script **không đụng** tới Android Studio hay IntelliJ, và không cần chúng để chạy. Người dùng muốn mở code bằng IDE thì làm
+**sau khi** script báo `OK` (mở trước thì trình hướng dẫn của Android Studio sẽ tải thêm một bộ Android SDK thứ hai, vài GB).
+Hướng dẫn người dùng làm:
+
+**Android Studio** (để xem / chạy app, máy ảo):
+
+1. Mở Android Studio → trình hướng dẫn đầu tiên chọn **Custom** (không chọn Standard).
+2. Màn **SDK Components Setup** → ô **Android SDK Location** điền `C:\Android\Sdk` (bộ SDK script đã cài) → Next → Finish.
+   Nó nhận các gói đã có, không tải lại.
+3. **Settings → Plugins** → cài **Flutter** (tự kèm Dart) → khởi động lại Android Studio.
+4. **Settings → Languages & Frameworks → Flutter** → **Flutter SDK path** = `C:\flutter`.
+5. **Open** → `D:\elsa\elsa_store_fe`. Chọn máy ảo `Elsa_Pixel` ở thanh công cụ → bấm Run (main.dart).
+
+**IntelliJ IDEA** (để xem / chạy BE):
+
+1. Mở IntelliJ **sau khi** script xong (để nó nhận biến môi trường `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `JAVA_HOME`).
+2. **Open** → `D:\elsa\elsa_store` → chọn **Trust Project**; IntelliJ tự nhận Maven (`pom.xml`).
+3. **File → Project Structure → Project → SDK**: chọn JDK 21 (`C:\Program Files\Microsoft\jdk-21...`; nếu chưa có trong
+   danh sách: **Add SDK → JDK** → trỏ tới thư mục đó).
+4. Mở `src/main/java/com/example/elsa_store/ElsaStoreApplication.java` → bấm ▶ cạnh `main`. Không chạy cùng lúc với
+   `1_chay_BE.cmd` (trùng cổng 8080).
+5. Nếu BE báo `Access denied for user 'root'`: **Run → Edit Configurations → ElsaStoreApplication → Environment variables**
+   thêm `DB_URL=jdbc:mysql://localhost:3306/elsa_store_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh;DB_USERNAME=root;DB_PASSWORD=elsa123`.
+
+---
+
 ## Bước 7 — Bảng kiểm tra cuối (AI tự đánh dấu rồi báo người dùng)
 
 - [ ] `D:\elsa\cai_dat.done` dòng đầu `OK`.

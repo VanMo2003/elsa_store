@@ -1,13 +1,13 @@
 {
   "info": {
-    "name": "Elsa Store API",
+    "name": "TuDo API",
     "description": "Bộ request đầy đủ cho elsa_store: chạy tuần tự từ trên xuống (Collection Runner) — mỗi request tự lưu id / token vào Collection Variables cho bước sau. Mỗi lần chạy sinh runSuffix mới nên chạy lại không trùng tên. Thư mục 6 có 2 request cần mã OTP nhập tay (biến resetCode).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8080/elsa-store/api"
+      "value": "http://localhost:8080/tudo/api"
     },
     {
       "key": "runSuffix",

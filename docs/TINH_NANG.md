@@ -1,4 +1,4 @@
-# Elsa Store — tổng hợp chức năng
+# TuDo — tổng hợp chức năng
 
 Tài liệu tóm tắt hệ thống theo **tác nhân** (dùng cho chương phân tích chức năng của báo cáo). Chi tiết kỹ thuật, quy
 tắc nghiệp vụ và cách chạy nằm trong `README.md` của BE và FE; bộ request Postman ở `postman/`. Phụ lục cuối liệt kê
@@ -94,7 +94,7 @@ Khách tắt được các nhóm tiếp thị (giảm giá, sản phẩm mới, 
 
 ## Phụ lục: danh sách API (247 endpoint)
 
-Đường dẫn tương đối với `/elsa-store/api`. Quyền từng endpoint xem README BE (phần Vai trò và phân quyền) và Postman.
+Đường dẫn tương đối với `/tudo/api`. Quyền từng endpoint xem README BE (phần Vai trò và phân quyền) và Postman.
 
 **Address**
 

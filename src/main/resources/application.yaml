@@ -2,13 +2,13 @@ server:
   address: 0.0.0.0
   port: 8080
   servlet:
-    context-path: /elsa-store/api
+    context-path: /tudo/api
 spring:
   application:
-    name: elsa_store
+    name: tudo
   # Giá trị sau dấu ":" là mặc định cho máy phát triển; khi triển khai đặt DB_URL / DB_USERNAME / DB_PASSWORD.
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/elsa_store_db}
+    url: ${DB_URL:jdbc:mysql://localhost:3306/tudo_db}
     username: ${DB_USERNAME:root}
     password: ${DB_PASSWORD:03092003}
   jpa:
@@ -45,7 +45,7 @@ file:
 
 app:
   # Địa chỉ API mà điện thoại mở được; nút "Mở ứng dụng" trong email trỏ tới {public-url}/app-links/...
-  public-url: ${APP_PUBLIC_URL:http://localhost:8080/elsa-store/api}
+  public-url: ${APP_PUBLIC_URL:http://localhost:8080/tudo/api}
   mail:
     from: ${MAIL_FROM:}
   orders:

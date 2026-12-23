@@ -1,4 +1,4 @@
-# Cài đặt Elsa Store trên máy mới — tự động từ đầu đến cuối
+# Cài đặt TuDo trên máy mới — tự động từ đầu đến cuối
 
 > **Dành cho trợ lý AI (Claude Code) chạy trên máy mới.** Người dùng chỉ đưa cho bạn **file này** và **file `db.sql`**
 > (dữ liệu mẫu). Bạn được **toàn quyền** cài đặt: tự chạy mọi lệnh, tự xử lý lỗi, tự chạy lại — **không hỏi người dùng**
@@ -7,14 +7,14 @@
 
 Kết quả cuối cùng:
 
-- BE chạy ở `http://localhost:8080/elsa-store/api`, dùng CSDL MySQL `elsa_store_db` đã nạp `db.sql`.
+- BE chạy ở `http://localhost:8080/tudo/api`, dùng CSDL MySQL `tudo_db` đã nạp `db.sql`.
 - App chạy trên **máy ảo Android** và trên **web (Chrome)**.
 - Tài khoản dùng thử (sau khi nạp `db.sql`):
 
 | Vai trò | Tài khoản | Mật khẩu |
 |---|---|---|
 | Quản trị | `admin123` | `admin123` |
-| Chủ cửa hàng "Elsa Store" | `owner123` | `123456` (script đặt lại trên máy này) |
+| Chủ cửa hàng "TuDo" | `owner123` | `123456` (script đặt lại trên máy này) |
 | Khách | `user01`, `user02`, `user03` | `123456` |
 
 Dự án gồm 2 repo công khai (script tự clone):
@@ -37,7 +37,7 @@ Script ở **Phụ lục A** (cuối file) tự làm toàn bộ, không cần An
 | Flutter 3.47.8 | `C:\flutter` | bản zip chính thức |
 | Android SDK (API 36, platform-tools, emulator, build-tools) + máy ảo `Elsa_Pixel` | `C:\Android\Sdk` | `sdkmanager` / `avdmanager`, tự chấp nhận license |
 | Code BE + FE | `D:\elsa` (không có ổ D thì `C:\elsa`) | `git clone` |
-| CSDL `elsa_store_db` + nạp `db.sql` | MySQL | `mysql` |
+| CSDL `tudo_db` + nạp `db.sql` | MySQL | `mysql` |
 | Biến môi trường `JAVA_HOME`, `ANDROID_HOME`, `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, PATH | User | |
 | Luật tường lửa mở cổng 8080 (mạng Private) cho điện thoại thật | Windows Firewall | |
 | File chạy nhanh `1_chay_BE.cmd`, `2_chay_app_Android.cmd`, `3_chay_web.cmd` | `D:\elsa` | |
@@ -96,9 +96,9 @@ danh mục riêng của cửa hàng).
 **Kiểm tra:**
 
 ```powershell
-curl.exe -s -X POST http://localhost:8080/elsa-store/api/auth/login -H "Content-Type: application/json" -d '{\"username\":\"admin123\",\"password\":\"admin123\"}'
-curl.exe -s -X POST http://localhost:8080/elsa-store/api/auth/login -H "Content-Type: application/json" -d '{\"username\":\"owner123\",\"password\":\"123456\"}'
-curl.exe -s -X POST http://localhost:8080/elsa-store/api/auth/login -H "Content-Type: application/json" -d '{\"username\":\"user01\",\"password\":\"123456\"}'
+curl.exe -s -X POST http://localhost:8080/tudo/api/auth/login -H "Content-Type: application/json" -d '{\"username\":\"admin123\",\"password\":\"admin123\"}'
+curl.exe -s -X POST http://localhost:8080/tudo/api/auth/login -H "Content-Type: application/json" -d '{\"username\":\"owner123\",\"password\":\"123456\"}'
+curl.exe -s -X POST http://localhost:8080/tudo/api/auth/login -H "Content-Type: application/json" -d '{\"username\":\"user01\",\"password\":\"123456\"}'
 ```
 
 Cả 3 phải trả JSON có `"accessToken"`.
@@ -119,9 +119,9 @@ D:\elsa\2_chay_app_Android.cmd
 ```
 
 File này bật máy ảo `Elsa_Pixel`, chờ máy ảo khởi động xong rồi `flutter run`. Lần build đầu mất 5–10 phút (Gradle tự tải
-Gradle, AGP, Kotlin và các gói Android còn thiếu). App trên máy ảo gọi BE ở `http://10.0.2.2:8080/elsa-store/api`.
+Gradle, AGP, Kotlin và các gói Android còn thiếu). App trên máy ảo gọi BE ở `http://10.0.2.2:8080/tudo/api`.
 
-**Kiểm tra:** output có `Flutter run key commands`, app mở trang chủ có sản phẩm của "Elsa Store"; đăng nhập
+**Kiểm tra:** output có `Flutter run key commands`, app mở trang chủ có sản phẩm của "TuDo"; đăng nhập
 `user01` / `123456` được. Có thể chụp màn hình máy ảo để xác nhận:
 
 ```powershell
@@ -140,7 +140,7 @@ D:\elsa\3_chay_web.cmd
 ```
 
 Chrome mở app (dùng cờ `--disable-web-security` vì BE chưa bật CORS ở tầng bảo mật — chỉ dùng để phát triển). App web gọi BE ở
-`http://localhost:8080/elsa-store/api`. **Kiểm tra:** trang chủ có sản phẩm, đăng nhập `admin123` / `admin123` được.
+`http://localhost:8080/tudo/api`. **Kiểm tra:** trang chủ có sản phẩm, đăng nhập `admin123` / `admin123` được.
 
 ---
 
@@ -160,7 +160,7 @@ winget install --id Python.Python.3.12 -e --silent --accept-source-agreements --
 # mở PowerShell mới
 cd D:\elsa\elsa_store
 python -m pip install requests
-python postman\build_sample_collection.py postman\elsa_store_sample_data.postman_collection.json --run http://localhost:8080/elsa-store/api ownerPassword=123456
+python postman\build_sample_collection.py postman\elsa_store_sample_data.postman_collection.json --run http://localhost:8080/tudo/api ownerPassword=123456
 git checkout -- postman
 ```
 
@@ -207,7 +207,7 @@ Hướng dẫn người dùng làm:
 4. Mở `src/main/java/com/example/elsa_store/ElsaStoreApplication.java` → bấm ▶ cạnh `main`. Không chạy cùng lúc với
    `1_chay_BE.cmd` (trùng cổng 8080).
 5. Nếu BE báo `Access denied for user 'root'`: **Run → Edit Configurations → ElsaStoreApplication → Environment variables**
-   thêm `DB_URL=jdbc:mysql://localhost:3306/elsa_store_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh;DB_USERNAME=root;DB_PASSWORD=elsa123`.
+   thêm `DB_URL=jdbc:mysql://localhost:3306/tudo_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh;DB_USERNAME=root;DB_PASSWORD=elsa123`.
 
 ---
 
@@ -248,7 +248,7 @@ Tài liệu chi tiết: `elsa_store/README.md` (BE, API, biến môi trường),
 ## Phụ lục A — Script cài tự động (`C:\elsa_setup\cai_dat.ps1`)
 
 ```powershell
-# Elsa Store - tu cai dat moi truong + code + CSDL tren may Windows 10/11 moi, khong can thao tac tay.
+# TuDo - tu cai dat moi truong + code + CSDL tren may Windows 10/11 moi, khong can thao tac tay.
 # Chay lai nhieu lan van an toan: buoc nao da xong thi bo qua.
 # Log: <Root>\cai_dat.log ; xong thi tao <Root>\cai_dat.done (dong dau "OK" hoac "LOI: ...").
 param(
@@ -485,25 +485,25 @@ try {
     Sync-Repo $BE_REPO $BE_BRANCH "$Root\elsa_store"
     Sync-Repo $FE_REPO $FE_BRANCH "$Root\elsa_store_fe"
 
-    Step '6. Co so du lieu elsa_store_db'
-    Sql 'CREATE DATABASE IF NOT EXISTS elsa_store_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci' | Out-Null
-    $tables = [int](Sql "select count(*) from information_schema.tables where table_schema='elsa_store_db'")
+    Step '6. Co so du lieu tudo_db'
+    Sql 'CREATE DATABASE IF NOT EXISTS tudo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci' | Out-Null
+    $tables = [int](Sql "select count(*) from information_schema.tables where table_schema='tudo_db'")
     if (-not $DbSql) {
         $DbSql = @("$Root\db.sql", "$PSScriptRoot\db.sql", "$env:USERPROFILE\Downloads\db.sql", "$env:USERPROFILE\Desktop\db.sql",
             "$env:USERPROFILE\Documents\db.sql") | Where-Object { Test-Path $_ } | Select-Object -First 1
     }
     if ($tables -gt 0) {
-        Ok "elsa_store_db da co $tables bang: khong nap lai db.sql"
+        Ok "tudo_db da co $tables bang: khong nap lai db.sql"
     } elseif ($DbSql) {
         if ((Resolve-Path $DbSql).Path -ne "$Root\db.sql") { Copy-Item $DbSql "$Root\db.sql" -Force }
-        Sql "source $($Root.Replace('\', '/'))/db.sql" 'elsa_store_db' | Out-Null
+        Sql "source $($Root.Replace('\', '/'))/db.sql" 'tudo_db' | Out-Null
         # Mat khau owner123 trong db.sql khong ai biet: dat lai = mat khau cua user01 (123456) tren may nay.
-        Sql "update users u join (select password p from users where username='user01') x set u.password = x.p where u.username = 'owner123'" 'elsa_store_db' | Out-Null
+        Sql "update users u join (select password p from users where username='user01') x set u.password = x.p where u.username = 'owner123'" 'tudo_db' | Out-Null
         Ok "Da nap $DbSql ; owner123 / 123456"
     } else {
         Note 'Khong thay db.sql: CSDL de trong (BE tu tao bang va tai khoan admin123 / admin123).'
     }
-    $dbUrl = 'jdbc:mysql://localhost:3306/elsa_store_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh'
+    $dbUrl = 'jdbc:mysql://localhost:3306/tudo_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Ho_Chi_Minh'
     Set-UserEnv DB_URL $dbUrl
     Set-UserEnv DB_USERNAME 'root'
     Set-UserEnv DB_PASSWORD $MysqlPassword

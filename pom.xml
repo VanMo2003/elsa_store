@@ -11,8 +11,8 @@
 	<groupId>com.example</groupId>
 	<artifactId>elsa_store</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>elsa_store</name>
-	<description>Demo project for Spring Boot</description>
+	<name>tudo</name>
+	<description>TuDo - ứng dụng bán hàng đa cửa hàng (một ứng dụng Spring Boot)</description>
 	<url/>
 	<licenses>
 		<license/>

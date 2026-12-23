@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 
 class MailServiceImplTest {
 
-    private static final String PUBLIC_URL = "http://192.168.1.10:8080/elsa-store/api/";
+    private static final String PUBLIC_URL = "http://192.168.1.10:8080/tudo/api/";
 
     private static OrderMailEvent event(NotificationType type) {
         return event(type, null);
@@ -87,7 +87,7 @@ class MailServiceImplTest {
         assertTrue(body.contains("1.250.000đ"), "tổng tiền định dạng kiểu Việt Nam");
         assertTrue(body.contains("Giày Samba &lt;OG&gt;"), "tên sản phẩm phải được escape HTML");
         assertTrue(
-                body.contains("http://192.168.1.10:8080/elsa-store/api/app-links/orders"),
+                body.contains("http://192.168.1.10:8080/tudo/api/app-links/orders"),
                 "nút mở app trỏ về trang /app-links của BE");
     }
 

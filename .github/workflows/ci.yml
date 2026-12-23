@@ -28,6 +28,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: docker build
-        run: docker build -t elsa-store:ci .
+        run: docker build -t tudo:ci .
       - name: docker compose config
         run: docker compose config --quiet

@@ -1,4 +1,4 @@
-# Hướng dẫn cài đặt và cấu hình Elsa Store
+# Hướng dẫn cài đặt và cấu hình TuDo
 
 Tài liệu gồm cả hai phần: **BE** (Spring Boot, repo `elsa_store`) và **FE** (Flutter, repo `elsa_store_fe`). Có hai cách
 chạy:
@@ -42,7 +42,7 @@ Chỉ **MySQL** là bắt buộc. Thiếu các dịch vụ còn lại thì BE v�
 
 | Dịch vụ | Bắt buộc? | Thiếu thì sao | Lấy khoá ở đâu | Điền vào |
 |---|---|---|---|---|
-| **MySQL** | Có | BE không khởi động | Tự cài, hoặc dùng container `elsa-db` | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` |
+| **MySQL** | Có | BE không khởi động | Tự cài, hoặc dùng container `tudo-db` | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` |
 | **JWT signer key** | Có khi public | Dùng khoá phát triển công khai trong `application.yaml` → **không an toàn** | Tự sinh chuỗi ngẫu nhiên ≥ 64 ký tự | `JWT_SIGNER_KEY` |
 | **VNPay** (thanh toán online) | Không | Dùng tài khoản **sandbox** có sẵn (chỉ thử, không mất tiền) | sandbox: <https://sandbox.vnpayment.vn/devreg/>; thật: ký hợp đồng với VNPay | `VNPAY_TMN_CODE`, `VNPAY_SECRET_KEY`, `VNPAY_URL` |
 | **Gmail SMTP** (email đơn hàng, mã OTP quên mật khẩu) | Không | Email chỉ ghi ra log; mã OTP xem trong log BE | Google Account → Bảo mật → bật xác minh 2 bước → **Mật khẩu ứng dụng** (16 ký tự) | `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` |
@@ -71,7 +71,7 @@ openssl rand -base64 64
 **Gmail App Password**
 
 1. Vào <https://myaccount.google.com/security>, bật **Xác minh 2 bước**.
-2. Mở **Mật khẩu ứng dụng** (App passwords), tạo mật khẩu tên "Elsa Store" và chép chuỗi 16 ký tự.
+2. Mở **Mật khẩu ứng dụng** (App passwords), tạo mật khẩu tên "TuDo" và chép chuỗi 16 ký tự.
 3. Điền như sau:
    - `MAIL_USERNAME` = địa chỉ Gmail.
    - `MAIL_PASSWORD` = chuỗi 16 ký tự (bỏ dấu cách).
@@ -84,7 +84,7 @@ openssl rand -base64 64
   điền `VNPAY_TMN_CODE`, và **vnp_HashSecret** → điền `VNPAY_SECRET_KEY`.
 - Thẻ thử: NCB `9704198526191432198`, chủ thẻ `NGUYEN VAN A`, ngày phát hành `07/15`, OTP `123456`.
 - Khi chạy thật: đổi `VNPAY_URL` sang URL production VNPay cấp (`https://pay.vnpay.vn/vpcpay.html`). Khai báo **IPN URL**
-  `https://<tên-miền>/elsa-store/api/payment/vnpay-ipn` trong trang quản trị VNPay.
+  `https://<tên-miền>/tudo/api/payment/vnpay-ipn` trong trang quản trị VNPay.
 
 **Firebase (push)**
 
@@ -130,11 +130,11 @@ biến môi trường, không sửa file yaml**. Có ba nơi đặt biến, tu�
 
 | Nhóm | Biến | Mặc định | Local | Public |
 |---|---|---|---|---|
-| CSDL | `DB_URL` | `jdbc:mysql://localhost:3306/elsa_store_db` | giữ nguyên | do compose đặt / URL MySQL máy chủ |
+| CSDL | `DB_URL` | `jdbc:mysql://localhost:3306/tudo_db` | giữ nguyên | do compose đặt / URL MySQL máy chủ |
 | | `DB_USERNAME` / `DB_PASSWORD` | `root` / giá trị trong `application.yaml` | tài khoản MySQL máy bạn | tài khoản riêng, mật khẩu mạnh |
 | Bảo mật | `JWT_SIGNER_KEY` | khoá phát triển | có thể bỏ trống | **bắt buộc**, ≥ 64 ký tự ngẫu nhiên |
 | | `JWT_VALID_SECONDS` / `JWT_REFRESH_SECONDS` | `3600` / `604800` | — | tuỳ chọn |
-| Địa chỉ | `APP_PUBLIC_URL` | `http://localhost:8080/elsa-store/api` | `http://<IP-LAN>:8080/elsa-store/api` khi dùng điện thoại thật | `https://<tên-miền>/elsa-store/api` |
+| Địa chỉ | `APP_PUBLIC_URL` | `http://localhost:8080/tudo/api` | `http://<IP-LAN>:8080/tudo/api` khi dùng điện thoại thật | `https://<tên-miền>/tudo/api` |
 | VNPay | `VNPAY_TMN_CODE` / `VNPAY_SECRET_KEY` | sandbox | bỏ trống | mã thật |
 | | `VNPAY_URL` | sandbox | bỏ trống | URL production |
 | | `VNPAY_RETURN_URL` | `{APP_PUBLIC_URL}/payment/vn-pay-callback` | bỏ trống | bỏ trống (tự theo `APP_PUBLIC_URL`) |
@@ -155,7 +155,7 @@ biến môi trường, không sửa file yaml**. Có ba nơi đặt biến, tu�
 1. **Tạo CSDL** (Hibernate tự tạo bảng với `ddl-auto=update`, chỉ cần schema trống):
 
    ```sql
-   CREATE DATABASE elsa_store_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE tudo_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
 2. **Đặt biến môi trường.** Tối thiểu cần `DB_USERNAME` và `DB_PASSWORD` nếu khác mặc định. Ví dụ trên PowerShell:
@@ -177,7 +177,7 @@ biến môi trường, không sửa file yaml**. Có ba nơi đặt biến, tu�
    mvn spring-boot:run -Dspotless.apply.skip=true
    ```
 
-   BE chạy ở `http://localhost:8080/elsa-store/api`. Cờ `-Dspotless.apply.skip=true` giúp Maven không định dạng lại
+   BE chạy ở `http://localhost:8080/tudo/api`. Cờ `-Dspotless.apply.skip=true` giúp Maven không định dạng lại
    toàn bộ mã nguồn mỗi lần chạy.
 
 ### 4.2 Cách B — chạy bằng Docker (không cần cài Java / MySQL)
@@ -187,11 +187,11 @@ cp .env.example .env     # mở .env điền khoá; để trống = mặc địn
 docker compose up -d --build
 ```
 
-- MySQL nằm trong container `elsa-db`, mở ra máy ở cổng **3307** để không đụng MySQL sẵn có ở 3306.
-- BE nằm trong container `elsa-app`, chạy ở `http://localhost:8080/elsa-store/api`.
+- MySQL nằm trong container `tudo-db`, mở ra máy ở cổng **3307** để không đụng MySQL sẵn có ở 3306.
+- BE nằm trong container `tudo-app`, chạy ở `http://localhost:8080/tudo/api`.
 - Ảnh tải lên lưu ở `./uploads`. File Firebase đặt ở `./secrets/` rồi ghi
   `FIREBASE_CREDENTIALS=/app/secrets/<file>.json` trong `.env`.
-- Xem log bằng `docker compose logs -f elsa-app`. Dừng bằng `docker compose down`; thêm `-v` sẽ **xoá dữ liệu** MySQL.
+- Xem log bằng `docker compose logs -f tudo-app`. Dừng bằng `docker compose down`; thêm `-v` sẽ **xoá dữ liệu** MySQL.
 
 ### 4.3 Chạy app Flutter (local)
 
@@ -206,14 +206,14 @@ App **tự chọn địa chỉ BE** (`lib/core/config/app_config.dart`). Không 
 
 | Chạy trên | Địa chỉ BE app dùng |
 |---|---|
-| Android emulator | `http://10.0.2.2:8080/elsa-store/api` |
-| Điện thoại thật | `http://<IPv4 Wi-Fi của laptop>:8080/elsa-store/api`, IP tự ghi vào `lib/core/config/dev_host.dart` mỗi lần build Android (task Gradle `writeDevHost`) |
-| Web, desktop, iOS simulator | `http://localhost:8080/elsa-store/api` |
+| Android emulator | `http://10.0.2.2:8080/tudo/api` |
+| Điện thoại thật | `http://<IPv4 Wi-Fi của laptop>:8080/tudo/api`, IP tự ghi vào `lib/core/config/dev_host.dart` mỗi lần build Android (task Gradle `writeDevHost`) |
+| Web, desktop, iOS simulator | `http://localhost:8080/tudo/api` |
 
 Muốn trỏ tới địa chỉ khác thì truyền URL đầy đủ. URL này ghi đè mọi trường hợp trên:
 
 ```bash
-flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080/elsa-store/api
+flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080/tudo/api
 ```
 
 **Khi dùng điện thoại thật trong mạng LAN:**
@@ -225,14 +225,14 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080/elsa-store/api
    New-NetFirewallRule -DisplayName "Elsa BE 8080" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
    ```
 
-3. Đặt `APP_PUBLIC_URL=http://<IPv4-laptop>:8080/elsa-store/api` cho BE. Khi đó link trong email và trang VNPay trả về
+3. Đặt `APP_PUBLIC_URL=http://<IPv4-laptop>:8080/tudo/api` cho BE. Khi đó link trong email và trang VNPay trả về
    mở được từ điện thoại.
 4. Địa chỉ app đang dùng hiện ở **Cài đặt → Máy chủ** và trong log (`BE: …`).
 
 **Chạy app bản web:**
 
-- BE chưa bật CORS, nên phục vụ `build/web` **cùng origin** với BE, hoặc dùng proxy chuyển `/elsa-store/api/*`.
-- Proxy phải chuyển cả WebSocket `/elsa-store/api/ws/chat` cho chat thời gian thực.
+- BE chưa bật CORS, nên phục vụ `build/web` **cùng origin** với BE, hoặc dùng proxy chuyển `/tudo/api/*`.
+- Proxy phải chuyển cả WebSocket `/tudo/api/ws/chat` cho chat thời gian thực.
 
 ### 4.4 Thanh toán VNPay khi chạy local
 
@@ -240,7 +240,7 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080/elsa-store/api
   kiểm chữ ký.
 - **IPN** (máy chủ VNPay gọi BE) không tới được `localhost`. Đơn vẫn được cập nhật qua callback trong app.
 - Muốn thử cả IPN thì mở đường hầm công khai tạm thời, rồi đặt `APP_PUBLIC_URL` = địa chỉ đường hầm +
-  `/elsa-store/api`:
+  `/tudo/api`:
 
   ```bash
   cloudflared tunnel --url http://localhost:8080
@@ -255,14 +255,14 @@ flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080/elsa-store/api
 ### 4.5 Thử API bằng Postman (local)
 
 1. Import `postman/elsa_store.postman_collection.json`.
-2. Kiểm tra biến `baseUrl` = `http://localhost:8080/elsa-store/api`.
+2. Kiểm tra biến `baseUrl` = `http://localhost:8080/tudo/api`.
 3. *Run collection*. Bộ request tự đi hết một vòng nghiệp vụ (ADMIN duyệt cửa hàng → tạo sản phẩm → khách đặt hàng →
    báo cáo…).
 
 Cũng có thể chạy cả bộ bằng dòng lệnh:
 
 ```bash
-python postman/build_collection.py postman/elsa_store.postman_collection.json --run http://localhost:8080/elsa-store/api
+python postman/build_collection.py postman/elsa_store.postman_collection.json --run http://localhost:8080/tudo/api
 ```
 
 ---
@@ -273,7 +273,7 @@ Mô hình khuyến nghị: **một VPS Linux** (Ubuntu 22.04+, 2 GB RAM trở l�
 HTTPS. BE và MySQL chạy bằng Docker Compose.
 
 ```
-Điện thoại / trình duyệt ──HTTPS──> Nginx (443) ──HTTP──> elsa-app:8080 ──> elsa-db:3306
+Điện thoại / trình duyệt ──HTTPS──> Nginx (443) ──HTTP──> tudo-app:8080 ──> tudo-db:3306
                                      │                      (Docker, chỉ mở cho máy nội bộ)
 VNPay IPN ───────────────────────────┘
 ```
@@ -288,20 +288,20 @@ git clone <repo-BE> elsa_store && cd elsa_store
 mkdir -p secrets uploads
 ```
 
-Trỏ bản ghi DNS **A** của tên miền (ví dụ `api.elsastore.vn`) về IP của VPS.
+Trỏ bản ghi DNS **A** của tên miền (ví dụ `api.tudo.vn`) về IP của VPS.
 
 ### 5.2 File `.env` cho máy chủ
 
 ```dotenv
-MYSQL_DATABASE=elsa_store_db
-MYSQL_USER=elsa_user
+MYSQL_DATABASE=tudo_db
+MYSQL_USER=tudo_user
 MYSQL_PASSWORD=<mật-khẩu-mạnh>
 MYSQL_ROOT_PASSWORD=<mật-khẩu-root-mạnh>
 MYSQL_HOST_PORT=127.0.0.1:3307      # chỉ mở MySQL cho chính máy chủ, không lộ ra Internet
 APP_HOST_PORT=127.0.0.1:8080        # BE chỉ nhận từ Nginx
 
 JWT_SIGNER_KEY=<chuỗi-ngẫu-nhiên-≥64-ký-tự>
-APP_PUBLIC_URL=https://api.elsastore.vn/elsa-store/api
+APP_PUBLIC_URL=https://api.tudo.vn/tudo/api
 
 VNPAY_TMN_CODE=<mã-thật>
 VNPAY_SECRET_KEY=<secret-thật>
@@ -328,16 +328,16 @@ GEMINI_API_KEY=<khoá-gemini>
 sudo apt install -y nginx certbot python3-certbot-nginx
 ```
 
-Tạo `/etc/nginx/sites-available/elsa`:
+Tạo `/etc/nginx/sites-available/tudo`:
 
 ```nginx
 server {
-    server_name api.elsastore.vn;
+    server_name api.tudo.vn;
 
     # Khớp UPLOAD_MAX_REQUEST_SIZE (30MB) để tải được bộ ảnh / tệp Excel
     client_max_body_size 30m;
 
-    location /elsa-store/api/ {
+    location /tudo/api/ {
         proxy_pass http://127.0.0.1:8080;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
@@ -345,7 +345,7 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
         proxy_read_timeout 120s;          # gọi AI có thể mất vài chục giây
 
-        # WebSocket cho chat thời gian thực (/elsa-store/api/ws/chat)
+        # WebSocket cho chat thời gian thực (/tudo/api/ws/chat)
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
@@ -354,9 +354,9 @@ server {
 ```
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/elsa /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/tudo /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d api.elsastore.vn      # cấp và tự gia hạn chứng chỉ HTTPS
+sudo certbot --nginx -d api.tudo.vn      # cấp và tự gia hạn chứng chỉ HTTPS
 sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
 ```
 
@@ -364,7 +364,7 @@ sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
 
 | Dịch vụ | Việc cần làm |
 |---|---|
-| VNPay | Trong trang quản trị merchant khai báo **IPN URL** `https://api.elsastore.vn/elsa-store/api/payment/vnpay-ipn`. Return URL BE tự tạo theo `APP_PUBLIC_URL` |
+| VNPay | Trong trang quản trị merchant khai báo **IPN URL** `https://api.tudo.vn/tudo/api/payment/vnpay-ipn`. Return URL BE tự tạo theo `APP_PUBLIC_URL` |
 | Gmail | Nếu gửi nhiều nên dùng SMTP dịch vụ (SendGrid, Mailgun…): đổi `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` |
 | Firebase | Dùng cùng project với file `google-services.json` đã đóng vào app |
 | Gemini | Theo dõi hạn mức ở AI Studio; gói miễn phí có giới hạn lượt/phút — BE tự thử model dự phòng khi hết lượt |
@@ -373,9 +373,9 @@ sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
 
 ```bash
 cd elsa_store_fe
-flutter build apk --release --dart-define=API_BASE_URL=https://api.elsastore.vn/elsa-store/api
+flutter build apk --release --dart-define=API_BASE_URL=https://api.tudo.vn/tudo/api
 # hoặc gói cho Google Play:
-flutter build appbundle --release --dart-define=API_BASE_URL=https://api.elsastore.vn/elsa-store/api
+flutter build appbundle --release --dart-define=API_BASE_URL=https://api.tudo.vn/tudo/api
 ```
 
 - File APK nằm ở `build/app/outputs/flutter-apk/app-release.apk`.
@@ -385,7 +385,7 @@ flutter build appbundle --release --dart-define=API_BASE_URL=https://api.elsasto
   trong Firebase với package mới và tải lại `google-services.json`.
 - Khi chỉ dùng HTTPS có thể bỏ `android:usesCleartextTraffic="true"` trong `AndroidManifest.xml`. Dòng này hiện để
   dành cho chạy HTTP trong LAN.
-- **Bản web:** `flutter build web --dart-define=API_BASE_URL=https://api.elsastore.vn/elsa-store/api`, rồi để Nginx
+- **Bản web:** `flutter build web --dart-define=API_BASE_URL=https://api.tudo.vn/tudo/api`, rồi để Nginx
   phục vụ `build/web` ở **cùng tên miền** (thêm `location / { root /var/www/elsa; try_files $uri /index.html; }`) để
   khỏi cần CORS.
 
@@ -397,7 +397,7 @@ flutter build appbundle --release --dart-define=API_BASE_URL=https://api.elsasto
 - [ ] Sao lưu CSDL định kỳ:
 
   ```bash
-  docker exec elsa-db mysqldump -uroot -p<root-pass> elsa_store_db > backup_$(date +%F).sql
+  docker exec tudo-db mysqldump -uroot -p<root-pass> tudo_db > backup_$(date +%F).sql
   ```
 
 - [ ] Sao lưu thư mục `uploads/` (ảnh sản phẩm, ảnh đánh giá, ảnh chat, logo).
@@ -416,8 +416,8 @@ Hibernate tự thêm bảng và cột mới. Các cột mới đều cho phép �
 
 ## 6. Danh sách API của hệ thống
 
-- Tất cả API nằm dưới **`{base}/elsa-store/api`**. Local: `http://localhost:8080/elsa-store/api`; public:
-  `https://<tên-miền>/elsa-store/api`.
+- Tất cả API nằm dưới **`{base}/tudo/api`**. Local: `http://localhost:8080/tudo/api`; public:
+  `https://<tên-miền>/tudo/api`.
 - Xác thực bằng header `Authorization: Bearer <accessToken>`. Lấy token từ `POST /auth/login`; làm mới bằng
   `POST /auth/refreshToken`.
 - Danh sách đầy đủ 247 endpoint ở [`docs/TINH_NANG.md`](TINH_NANG.md) (phụ lục). Request mẫu có sẵn body ở bộ Postman
@@ -455,11 +455,11 @@ Các nhóm chính:
 
 ```bash
 # BE sống và AI đã bật chưa
-curl http://localhost:8080/elsa-store/api/ai/status
+curl http://localhost:8080/tudo/api/ai/status
 # → {"code":1000,"data":{"enabled":true,"provider":"gemini"}}  (enabled=false nghĩa là chưa có khoá AI)
 
 # Đăng nhập admin
-curl -X POST http://localhost:8080/elsa-store/api/auth/login \
+curl -X POST http://localhost:8080/tudo/api/auth/login \
      -H "Content-Type: application/json" -d '{"username":"admin123","password":"admin123"}'
 ```
 

@@ -2,13 +2,13 @@
 
 > Tổng hợp chức năng theo vai trò, tác vụ tự động, thông báo, dữ liệu và danh sách API: [`docs/TINH_NANG.md`](docs/TINH_NANG.md).
 
-Backend Spring Boot 3.5 / Java 21 của ứng dụng bán hàng thời trang Elsa Store (đồ án tốt nghiệp).
-API nằm dưới `/elsa-store/api`, dùng MySQL, xác thực JWT, thanh toán VNPay, email (Spring Mail) và
+Backend Spring Boot 3.5 / Java 21 của ứng dụng bán hàng thời trang TuDo (đồ án tốt nghiệp).
+API nằm dưới `/tudo/api`, dùng MySQL, xác thực JWT, thanh toán VNPay, email (Spring Mail) và
 thông báo đẩy (Firebase Cloud Messaging), chat thời gian thực giữa khách và cửa hàng (WebSocket) và trợ lý
 AI gợi ý sản phẩm (Google Gemini).
 
 ```bash
-./mvnw spring-boot:run      # cần MySQL local: localhost:3306/elsa_store_db (xem application.yaml)
+./mvnw spring-boot:run      # cần MySQL local: localhost:3306/tudo_db (xem application.yaml)
 ./mvnw test                 # chạy test
 docker compose up -d --build   # hoặc chạy cả MySQL + BE bằng Docker (xem "Chạy bằng Docker")
 ```
@@ -94,7 +94,7 @@ nhóm lạ hoặc không thuộc vai trò báo 400.
 1. Bật xác minh 2 bước cho tài khoản Google, vào *Bảo mật → Mật khẩu ứng dụng* tạo App Password.
 2. Đặt `MAIL_USERNAME` = địa chỉ Gmail, `MAIL_PASSWORD` = App Password 16 ký tự (không dấu cách).
 3. Đặt `APP_PUBLIC_URL` là địa chỉ API mà **điện thoại mở được** (ví dụ
-   `http://192.168.1.10:8080/elsa-store/api` khi chạy trong mạng LAN).
+   `http://192.168.1.10:8080/tudo/api` khi chạy trong mạng LAN).
 
 Thử mail ở máy local mà không cần Gmail: trỏ `MAIL_HOST`/`MAIL_PORT` tới một SMTP giả (MailHog,
 smtp4dev…) với `MAIL_SMTP_AUTH=false`, `MAIL_SMTP_STARTTLS=false` và `MAIL_USERNAME` bất kỳ. Email đầu
@@ -141,7 +141,7 @@ tham gia chat. Mọi kiểm tra quyền đi qua `AccessGuard`, tin nhắn chỉ 
 | `PUT /conversations/{id}/read` | Hai phía | Đánh dấu đã đọc |
 | `GET` / `POST /chat/quick-replies`, `PUT` / `DELETE /chat/quick-replies/{id}` `{title ≤ 60, content ≤ 1000}` | Chủ, quản lý, nhân viên | **Câu trả lời nhanh** (`chat_quick_replies`): mẫu tin nhắn dùng chung của cửa hàng, tối đa 30; cửa hàng khác không thấy (404) |
 
-**Thời gian thực:** `ws://<host>/elsa-store/api/ws/chat?token=<accessToken>` (WebSocket thuần, không STOMP; trình duyệt
+**Thời gian thực:** `ws://<host>/tudo/api/ws/chat?token=<accessToken>` (WebSocket thuần, không STOMP; trình duyệt
 không đặt được header nên token đi theo query, header `Authorization: Bearer` cũng được). Token đi qua
 `CustomJwtDecoder` nên token đã đăng xuất, tài khoản bị khoá và `ADMIN` đều bị từ chối lúc bắt tay. Mỗi sự kiện là
 `{"type": "CONNECTED|MESSAGE|READ|PONG", "conversation": {…}, "message": {…}}`; client gửi `{"type":"PING"}` để giữ kết nối.
@@ -635,7 +635,7 @@ Hibernate cũ tạo cho cột số, rồi đổi cột `users.role` kiểu số 
 trạng thái mới như `DANG_GIAO`, và gỡ các ràng buộc `check (… in ('A','B'))` mà Hibernate tạo cho cột enum lưu dạng chuỗi
 trên CSDL mới (nếu không, giá trị thêm ở bản sau bị MySQL từ chối); sau đó
 `LegacyDataMigration` gom sản phẩm, nhà cung cấp, khuyến mãi, phiếu nhập, đơn hàng và nhân sự chưa thuộc cửa
-hàng nào vào cửa hàng mặc định **"Elsa Store"** (tạo chủ `owner123` / `owner123` nếu chưa có — hãy đổi mật
+hàng nào vào cửa hàng mặc định **"TuDo"** (tạo chủ `owner123` / `owner123` nếu chưa có — hãy đổi mật
 khẩu ngay). Hai bước đều chạy lại an toàn nhiều lần.
 
 ## Chạy bằng Docker
@@ -647,13 +647,13 @@ cp .env.example .env        # sửa giá trị nếu cần; để trống = mặ
 docker compose up -d --build
 ```
 
-- `elsa-db`: MySQL 8.4, dữ liệu nằm trong volume `elsa-db-data`, mở ra máy ở cổng **3307** (không đụng MySQL đang chạy ở
-  3306). `elsa-app`: BE ở `http://localhost:8080/elsa-store/api`, chờ MySQL sẵn sàng mới khởi động.
+- `tudo-db`: MySQL 8.4, dữ liệu nằm trong volume `tudo-db-data`, mở ra máy ở cổng **3307** (không đụng MySQL đang chạy ở
+  3306). `tudo-app`: BE ở `http://localhost:8080/tudo/api`, chờ MySQL sẵn sàng mới khởi động.
 - Ảnh tải lên lưu ở `./uploads` trên máy; file service account Firebase đặt vào `./secrets/` rồi ghi
   `FIREBASE_CREDENTIALS=/app/secrets/<tên file>.json` trong `.env`.
-- Điện thoại thật gọi BE qua IP LAN của máy (`http://192.168.x.x:8080/elsa-store/api`); đổi `APP_PUBLIC_URL` theo địa chỉ
+- Điện thoại thật gọi BE qua IP LAN của máy (`http://192.168.x.x:8080/tudo/api`); đổi `APP_PUBLIC_URL` theo địa chỉ
   đó để link trong email và trang VNPay trả về đúng.
-- Xem log: `docker compose logs -f elsa-app`. Dừng: `docker compose down` (thêm `-v` để **xoá luôn dữ liệu** MySQL).
+- Xem log: `docker compose logs -f tudo-app`. Dừng: `docker compose down` (thêm `-v` để **xoá luôn dữ liệu** MySQL).
 - Image build bỏ qua Spotless và test (`Dockerfile`, hai giai đoạn: Maven + JDK 21 build, JRE 21 Alpine chạy, giờ
   `Asia/Ho_Chi_Minh`).
 
@@ -666,7 +666,7 @@ kèm lý do, cửa hàng tìm đơn / đếm theo trạng thái → khách trả
 mật khẩu. File được sinh từ `postman/build_collection.py` (sửa danh sách request ở đó rồi sinh lại; `--run <baseUrl>`
 chạy thử cả bộ trên một BE đang chạy).
 
-1. Postman → **Import** file trên; sửa biến `baseUrl` nếu BE không chạy ở `http://localhost:8080/elsa-store/api`.
+1. Postman → **Import** file trên; sửa biến `baseUrl` nếu BE không chạy ở `http://localhost:8080/tudo/api`.
 2. Chuột phải collection → **Run collection** (hoặc chạy từng request từ trên xuống). Mỗi request tự lưu token / id vào
    Collection Variables cho bước sau và tự kiểm mã HTTP; mỗi lần chạy sinh `runSuffix` mới nên chạy lại không trùng tên.
 3. Hai request "chạy tay" ở thư mục 6 cần mã OTP: lấy trong email (hoặc log BE khi chưa cấu hình mail), điền vào biến
@@ -686,7 +686,7 @@ dùng cho `docker compose`).
 | `MAIL_USERNAME` / `MAIL_PASSWORD` | trống | Tài khoản SMTP; trống thì chỉ ghi log email |
 | `MAIL_FROM` | trống (dùng `MAIL_USERNAME`) | Địa chỉ người gửi |
 | `MAIL_SMTP_AUTH` / `MAIL_SMTP_STARTTLS` | `true` / `true` | Tắt khi thử với SMTP giả trên máy |
-| `APP_PUBLIC_URL` | `http://localhost:8080/elsa-store/api` | Địa chỉ API công khai cho link trong email |
+| `APP_PUBLIC_URL` | `http://localhost:8080/tudo/api` | Địa chỉ API công khai cho link trong email |
 | `ORDER_UNPAID_CANCEL_MINUTES` | `30` | Tự huỷ đơn VNPay chưa trả sau chừng này phút (tối thiểu 20); `0` = tắt |
 | `ORDER_AUTO_COMPLETE_DAYS` | `7` | Tự hoàn thành đơn đang giao sau chừng này ngày (2 ngày trước đó khách được nhắc bấm "Đã nhận hàng" — `DeliveryReminders`, `ORDER_DELIVERY_CHECK`, mỗi đơn một lần); `0` = tắt cả hai |
 | `ORDER_RETURN_WINDOW_DAYS` | `7` | Khách gửi yêu cầu trả hàng trong chừng này ngày sau khi đơn hoàn thành; `0` = tắt |

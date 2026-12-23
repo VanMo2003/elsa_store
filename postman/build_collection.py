@@ -3,7 +3,7 @@
 Thêm / sửa request ở danh sách step(...) bên dưới rồi sinh lại file thay vì sửa tay file JSON:
 
 python postman/build_collection.py postman/elsa_store.postman_collection.json
-python postman/build_collection.py postman/elsa_store.postman_collection.json --run http://localhost:8080/elsa-store/api
+python postman/build_collection.py postman/elsa_store.postman_collection.json --run http://localhost:8080/tudo/api
 
 --run cần thư viện requests và một BE đang chạy (nên dùng CSDL thử: mỗi lần chạy tạo cửa hàng, khách, đơn mới).
 """
@@ -372,13 +372,13 @@ def build():
         {v for st in S for v, _, _ in st["saves"]})
     return {
         "info": {
-            "name": "Elsa Store API",
+            "name": "TuDo API",
             "description": "Bộ request đầy đủ cho elsa_store: chạy tuần tự từ trên xuống (Collection Runner) — mỗi request "
                            "tự lưu id / token vào Collection Variables cho bước sau. Mỗi lần chạy sinh runSuffix mới nên "
                            "chạy lại không trùng tên. Thư mục 6 có 2 request cần mã OTP nhập tay (biến resetCode).",
             "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
         },
-        "variable": [{"key": k, "value": "http://localhost:8080/elsa-store/api" if k == "baseUrl" else ""}
+        "variable": [{"key": k, "value": "http://localhost:8080/tudo/api" if k == "baseUrl" else ""}
                      for k in variables],
         "item": [{"name": name, "item": items} for name, items in folders.items()],
     }

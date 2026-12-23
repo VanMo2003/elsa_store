@@ -23,9 +23,11 @@ public interface OrderService {
 
     /**
      * Danh sách có phân trang theo người xem: khách thấy đơn của mình, người của cửa hàng thấy đơn của cửa hàng, ADMIN
-     * thấy mọi đơn (hoặc một cửa hàng qua {@code storeId}). {@code keyword} tìm trong mã đơn, tên / SĐT người nhận và khách.
+     * thấy mọi đơn (hoặc một cửa hàng qua {@code storeId}). {@code keyword} tìm trong mã đơn, tên / SĐT người nhận và khách;
+     * {@code from}, {@code to}: ngày đặt, gồm cả hai đầu (null = không giới hạn).
      */
-    PageResponse<OrderResponse> search(OrderStatus status, String keyword, Long storeId, int page, int size);
+    PageResponse<OrderResponse> search(
+            OrderStatus status, String keyword, LocalDate from, LocalDate to, Long storeId, int page, int size);
 
     /**
      * Tệp Excel các đơn khớp bộ lọc (ngày đặt trong {@code [from, to]}, null = không giới hạn), tối đa

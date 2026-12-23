@@ -444,11 +444,17 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional(readOnly = true)
-    public PageResponse<OrderResponse> search(OrderStatus status, String keyword, Long storeId, int page, int size) {
+    public PageResponse<OrderResponse> search(
+            OrderStatus status, String keyword, LocalDate from, LocalDate to, Long storeId, int page, int size) {
         User current = accessGuard.currentUser();
         Scope scope = scope(current, storeId);
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new AppException(ErrorCode.BAD_REQUEST, "from: must not be after to");
+        }
         Page<Order> result = orderRepository.search(scope.storeId(), scope.userId(), status, likePattern(keyword),
-                null, null, PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), MAX_PAGE_SIZE)));
+                from == null ? null : from.atStartOfDay(),
+                to == null ? null : to.plusDays(1).atStartOfDay(),
+                PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), MAX_PAGE_SIZE)));
         Viewer viewer = viewer(current);
         return PageResponse.from(result.map(o -> toResponse(o, viewer)));
     }

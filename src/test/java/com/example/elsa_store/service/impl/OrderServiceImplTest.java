@@ -602,15 +602,24 @@ class OrderServiceImplTest {
         when(orders.search(any(), any(), any(), any(), any(), any(), any(Pageable.class)))
                 .thenReturn(Page.empty());
 
-        service.search(null, "  ORD-12 ", null, 0, 500);
+        service.search(null, "  ORD-12 ", null, null, null, 0, 500);
         verify(orders).search(isNull(), eq(7L), isNull(), eq("%ord-12%"), isNull(), isNull(),
                 eq(PageRequest.of(0, OrderServiceImpl.MAX_PAGE_SIZE)));
 
         when(accessGuard.currentUser()).thenReturn(staff);
-        service.search(OrderStatus.DANG_GIAO, "   ", 99L, -3, 20);
+        service.search(OrderStatus.DANG_GIAO, "   ", null, null, 99L, -3, 20);
         // Người của cửa hàng luôn bị giới hạn ở cửa hàng của mình, storeId gửi lên bị bỏ qua.
         verify(orders).search(eq(1L), isNull(), eq(OrderStatus.DANG_GIAO), isNull(), isNull(), isNull(),
                 eq(PageRequest.of(0, 20)));
+
+        // Lọc theo ngày đặt: gồm trọn ngày cuối.
+        service.search(null, null, LocalDate.of(2026, 10, 1), LocalDate.of(2026, 10, 15), null, 0, 20);
+        verify(orders).search(eq(1L), isNull(), isNull(), isNull(),
+                eq(LocalDateTime.of(2026, 10, 1, 0, 0)), eq(LocalDateTime.of(2026, 10, 16, 0, 0)),
+                eq(PageRequest.of(0, 20)));
+        AppException backwards = assertThrows(AppException.class,
+                () -> service.search(null, null, LocalDate.of(2026, 10, 2), LocalDate.of(2026, 10, 1), null, 0, 20));
+        assertEquals(ErrorCode.BAD_REQUEST, backwards.getErrorCode());
 
         assertEquals("%50%", OrderServiceImpl.likePattern("50%_\\"));
         assertNull(OrderServiceImpl.likePattern("%_"));

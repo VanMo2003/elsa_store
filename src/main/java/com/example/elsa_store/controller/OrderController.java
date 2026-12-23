@@ -112,16 +112,19 @@ public class OrderController {
 
     /**
      * Danh sách có phân trang cho màn Đơn hàng: {@code status} (tên trạng thái), {@code keyword} (mã đơn, tên / SĐT người
-     * nhận hoặc khách), {@code storeId} (chỉ ADMIN). Phạm vi theo người xem như {@code GET /orders}.
+     * nhận hoặc khách), {@code from}, {@code to} (ngày đặt, gồm cả hai đầu), {@code storeId} (chỉ ADMIN). Phạm vi theo người
+     * xem như {@code GET /orders}.
      */
     @GetMapping("/page")
     public ApiResponse<PageResponse<OrderResponse>> page(
             @RequestParam(required = false) OrderStatus status,
             @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
             @RequestParam(required = false) Long storeId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
-        return ApiResponse.ok(orderService.search(status, keyword, storeId, page, size));
+        return ApiResponse.ok(orderService.search(status, keyword, from, to, storeId, page, size));
     }
 
     /** Tải danh sách đơn ra Excel theo bộ lọc (chủ / quản lý, ADMIN); {@code from}, {@code to} là ngày đặt. */

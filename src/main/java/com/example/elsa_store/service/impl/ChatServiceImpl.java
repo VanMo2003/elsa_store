@@ -80,7 +80,7 @@ public class ChatServiceImpl implements ChatService {
             throw new AppException(ErrorCode.STORE_NOT_APPROVED);
         }
         if (store.isSuspended()) {
-            throw new AppException(ErrorCode.BAD_REQUEST, "Cửa hàng đang tạm ngừng hoạt động trên Elsa Store");
+            throw new AppException(ErrorCode.BAD_REQUEST, "Cửa hàng đang tạm ngừng hoạt động trên TuDo");
         }
         try {
             return transaction.execute(status -> openOrCreate(customer, store));

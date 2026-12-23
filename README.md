@@ -1,11 +1,14 @@
-# elsa_store
+# TuDo — backend (elsa_store)
 
 > Tổng hợp chức năng theo vai trò, tác vụ tự động, thông báo, dữ liệu và danh sách API: [`docs/TINH_NANG.md`](docs/TINH_NANG.md).
 
 Backend Spring Boot 3.5 / Java 21 của ứng dụng bán hàng thời trang TuDo (đồ án tốt nghiệp).
 API nằm dưới `/tudo/api`, dùng MySQL, xác thực JWT, thanh toán VNPay, email (Spring Mail) và
 thông báo đẩy (Firebase Cloud Messaging), chat thời gian thực giữa khách và cửa hàng (WebSocket) và trợ lý
-AI gợi ý sản phẩm (Google Gemini).
+AI gợi ý sản phẩm (Google Gemini). Toàn bộ nghiệp vụ (tài khoản, sản phẩm, kho, đơn hàng, thanh toán, báo cáo, chat,
+thông báo) nằm trong **một ứng dụng Spring Boot** dùng **một CSDL** `tudo_db`; app gọi thẳng BE ở `/tudo/api`, không có
+API gateway. Chỉ thanh toán **thẻ giả lập** cần chạy thêm ngân hàng mô phỏng `bank_mock` (xem
+[Thẻ giả lập](#thẻ-giả-lập-demo)).
 
 ```bash
 ./mvnw spring-boot:run      # cần MySQL local: localhost:3306/tudo_db (xem application.yaml)
@@ -219,8 +222,9 @@ trừ kho và không tạo đơn — app dùng để hiện màn thanh toán.
 - **Tạm nghỉ bán:** `PUT /stores/me/pause` `{paused, note?}` (chủ / quản lý). Khi bật, báo giá và đặt đơn của khách bị
   từ chối kèm lời nhắn ("Cửa hàng đang tạm nghỉ, chưa nhận đơn mới: Nghỉ Tết đến 05/02"); khách vẫn xem sản phẩm, đơn tại
   quầy vẫn bán được. Trang cửa hàng công khai và chi tiết sản phẩm trả `paused` / `storePaused` và lời nhắn.
-- **Danh sách đơn có phân trang:** `GET /orders/page?status&keyword&storeId&page&size` (mới đặt trước, tối đa 50 / trang,
-  không kèm `timeline`); `keyword` tìm trong mã đơn, tên / SĐT người nhận và khách (không phân biệt hoa thường, dấu).
+- **Danh sách đơn có phân trang:** `GET /orders/page?status&keyword&from&to&storeId&page&size` (mới đặt trước, tối đa
+  50 / trang, không kèm `timeline`); `keyword` tìm trong mã đơn, tên / SĐT người nhận và khách (không phân biệt hoa
+  thường, dấu); `from` / `to` (`yyyy-MM-dd`) lọc theo ngày đặt, gồm cả hai đầu (`from` sau `to` báo 400).
   `GET /orders/counts` trả số đơn từng trạng thái kèm `ALL`. Phạm vi như `GET /orders`: khách thấy đơn của mình, người
   của cửa hàng chỉ thấy cửa hàng mình (`storeId` bị bỏ qua), ADMIN xem mọi đơn hoặc một cửa hàng. `GET /orders` (trả
   hết một lần) vẫn giữ cho bản app cũ.
@@ -229,6 +233,11 @@ trừ kho và không tạo đơn — app dùng để hiện màn thanh toán.
   giao / khách trả, người lập, lý do huỷ, dòng tổng không tính đơn huỷ) và sheet "Chi tiết" (từng món, SKU, đơn giá).
   Tối đa 5.000 đơn mới nhất. Chỉ chủ / quản lý (cửa hàng mình) và ADMIN — tệp có SĐT, địa chỉ khách nên nhân viên không
   tải được.
+- **Phân trang danh sách** (`page` từ 0, `size` 1..100, mặc định 20; trả `{content, page, size, totalElements,
+  totalPages}`): `GET /products/page?categoryId&storeId` (công khai, như `GET /products`),
+  `GET /products/mine/page?keyword&status&categoryId` (sản phẩm của cửa hàng, tìm theo tên / danh mục / mô tả, lọc danh
+  mục gồm cả danh mục con), `GET /customers/page?keyword` (tên / SĐT / email), `GET /purchase-orders/page?status&storeId&keyword`
+  (mã phiếu / nhà cung cấp). Bản trả hết một lần vẫn giữ.
 - **Phí giao hàng** theo cửa hàng: chủ / quản lý đặt bằng `PUT /stores/me/shipping` `{shippingFee, freeShippingThreshold}`
   (làm tròn đồng; phí trống / 0 = giao miễn phí và bỏ luôn mức miễn phí). Đơn khách đặt có tiền hàng sau giảm từ
   `freeShippingThreshold` được miễn phí giao; đơn tại quầy không tính phí. Báo giá trả `shippingFee`,
@@ -274,6 +283,26 @@ trừ kho và không tạo đơn — app dùng để hiện màn thanh toán.
   hoặc đã huỷ / đã trả bị từ chối). `GET /payment/vn-pay-callback` (trình duyệt / app quay về) và `GET /payment/vnpay-ipn`
   (VNPay gọi máy chủ) đều công khai và **xác thực chữ ký HMAC-SHA512** cùng số tiền; xử lý lặp lại không đổi gì thêm
   (IPN trả mã `02` khi đã xác nhận). Trình duyệt mở callback nhận trang kết quả có nút mở app.
+- **Thẻ giả lập** (`paymentMethod = 2`, chỉ đơn online): trừ tiền qua ngân hàng mô phỏng ngay khi đặt đơn — xem
+  [Thẻ giả lập](#thẻ-giả-lập-demo).
+
+### Thẻ giả lập (demo)
+
+Ngân hàng mô phỏng `bank_mock` (thư mục `../bank_mock`, Spring Boot nhỏ, cổng 8091) đóng vai một ngân hàng **bên ngoài**
+như VNPay: `cd ../bank_mock && ./mvnw spring-boot:run` (hoặc `docker compose up` đã kèm `bank-mock`). BE gọi nó ở
+`BANK_URL` (mặc định `http://localhost:8091`).
+
+- `POST /orders` với `paymentMethod: 2`: đơn được lưu và giữ hàng như mọi đơn (`paymentStatus = CHO_THANH_TOAN`); sau
+  khi giao dịch đặt đơn đã commit, BE ghi lần thanh toán `MOCK` (mã `CARD-<đơn>-<thanh toán>`) rồi mới gọi ngân hàng,
+  **ngoài** giao dịch (`MockCardPayments`). Phản hồi là đơn với trạng thái mới nhất.
+- **Duyệt** → đơn đã thanh toán và tự xác nhận (mốc "Đã thanh toán bằng thẻ"). **Từ chối** → huỷ đơn, hàng về kho, hoàn xu,
+  `cancelReason` = "Thanh toán thẻ không thành công: <lời ngân hàng>". **Quá thời gian chờ** (3 giây) / ngân hàng lỗi →
+  không kết luận: đơn và hàng vẫn giữ, mỗi 15 giây BE tra cứu lại ngân hàng (`GET /bank/charges/{mã}`) và áp kết quả;
+  ngân hàng không có giao dịch thì coi như chưa trừ tiền và huỷ đơn.
+- Không kết nối được ngân hàng thì gửi lại tối đa 2 lần (yêu cầu chắc chắn chưa tới nơi). Mã tham chiếu cố định nên gửi
+  lại không trừ tiền hai lần; một đơn chỉ gửi ngân hàng một lần.
+- `paymentScenario` (tuỳ chọn, để demo): `SUCCESS`, `FAIL`, `SLOW` (chậm quá thời gian chờ rồi duyệt), `SLOW_FAIL`,
+  `ERROR`; trống = kịch bản mặc định của ngân hàng (`PUT http://localhost:8091/bank/config {defaultScenario}`).
 
 ## Ảnh sản phẩm
 
@@ -585,6 +614,7 @@ cửa hàng; danh mục là dùng chung và chỉ ADMIN quản lý. Mọi kiểm
 | Quản lý danh mục, tìm (`GET /users?role&keyword`: tên đăng nhập, họ tên, email, SĐT), khoá / mở khoá tài khoản | ✔ | – | – | – | – |
 | Tạo tài khoản STORE_MANAGER | – | ✔ | – | – | – |
 | Tạo tài khoản STAFF | – | ✔ | ✔ | – | – |
+| Cấp lại mật khẩu nhân sự (`PUT /store-members/{id}/password {newPassword}`; chủ: quản lý / nhân viên, quản lý: nhân viên; đăng xuất mọi phiên cũ) | – | ✔ | ✔ | – | – |
 | Thêm / sửa sản phẩm, biến thể | – | ✔ | ✔ | ✔ | – |
 | Kho hàng (kiểm kê, giá vốn, thẻ kho), phiếu nhập | – (phiếu nhập: chỉ xem) | ✔ | ✔ | ✘ | – |
 | **Xoá** sản phẩm, biến thể, khách hàng, đơn hàng | – | ✔ | ✔ | ✘ | – |
@@ -648,7 +678,8 @@ docker compose up -d --build
 ```
 
 - `tudo-db`: MySQL 8.4, dữ liệu nằm trong volume `tudo-db-data`, mở ra máy ở cổng **3307** (không đụng MySQL đang chạy ở
-  3306). `tudo-app`: BE ở `http://localhost:8080/tudo/api`, chờ MySQL sẵn sàng mới khởi động.
+  3306). `tudo-app`: BE ở `http://localhost:8080/tudo/api`, chờ MySQL sẵn sàng mới khởi động. `bank-mock`: ngân hàng
+  mô phỏng cho thẻ giả lập (build từ `../bank_mock`, cổng 8091).
 - Ảnh tải lên lưu ở `./uploads` trên máy; file service account Firebase đặt vào `./secrets/` rồi ghi
   `FIREBASE_CREDENTIALS=/app/secrets/<tên file>.json` trong `.env`.
 - Điện thoại thật gọi BE qua IP LAN của máy (`http://192.168.x.x:8080/tudo/api`); đổi `APP_PUBLIC_URL` theo địa chỉ
@@ -691,6 +722,9 @@ dùng cho `docker compose`).
 | `ORDER_AUTO_COMPLETE_DAYS` | `7` | Tự hoàn thành đơn đang giao sau chừng này ngày (2 ngày trước đó khách được nhắc bấm "Đã nhận hàng" — `DeliveryReminders`, `ORDER_DELIVERY_CHECK`, mỗi đơn một lần); `0` = tắt cả hai |
 | `ORDER_RETURN_WINDOW_DAYS` | `7` | Khách gửi yêu cầu trả hàng trong chừng này ngày sau khi đơn hoàn thành; `0` = tắt |
 | `ORDER_PENDING_REMIND_HOURS` | `12` | Nhắc cửa hàng đơn chờ xác nhận quá chừng này giờ (`PendingOrderReminders`, quét mỗi 15 phút, gộp theo cửa hàng); tổng quan có `overdueOrders` / `overdueHours`; `0` = tắt |
+| `BANK_URL` | `http://localhost:8091` | Ngân hàng mô phỏng cho thẻ giả lập (`bank_mock`) |
+| `BANK_READ_TIMEOUT_MS` / `BANK_CONNECT_TIMEOUT_MS` | `3000` / `2000` | Quá thời gian chờ thì thanh toán thẻ để "chờ", tra cứu lại sau |
+| `BANK_RECONCILE_MS` | `15000` | Chu kỳ tra cứu lại các thanh toán thẻ chưa có kết quả |
 | `CART_REMINDER_HOURS` | `24` | Nhắc khách còn hàng trong giỏ sau chừng này giờ giỏ không đổi (`CartReminders`, quét mỗi giờ); `0` = tắt |
 | `COINS_EARN_PERCENT` | `1` | % tiền hàng thực trả đổi thành xu khi đơn hoàn thành |
 | `COINS_MAX_REDEEM_PERCENT` | `50` | % tiền hàng tối đa trả bằng xu trong một đơn (1 xu = 1đ) |

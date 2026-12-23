@@ -22,6 +22,17 @@ services:
       timeout: 5s
       retries: 20
 
+  # Ngân hàng mô phỏng (thư mục ../bank_mock) — chỉ dùng cho thanh toán thẻ giả lập; đổi kịch bản qua
+  # PUT http://localhost:8091/bank/config {"defaultScenario": "FAIL"}.
+  bank-mock:
+    build:
+      context: ../bank_mock
+      dockerfile: Dockerfile
+    container_name: tudo-bank-mock
+    restart: unless-stopped
+    ports:
+      - "${BANK_HOST_PORT:-8091}:8091"
+
   tudo-app:
     build:
       context: .
@@ -42,6 +53,8 @@ services:
       # và BE sẽ log cảnh báo.
       JWT_SIGNER_KEY: ${JWT_SIGNER_KEY:-6lhXE9HRxzm7EyIVWdl0XPx9eoGdgXm8VNfpaBQ1dUDpZF6NcF8z4fDAO15JFAdF}
       APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:8080/tudo/api}
+      # Ngân hàng mô phỏng cho thanh toán thẻ giả lập (service bank-mock bên dưới).
+      BANK_URL: ${BANK_URL:-http://bank-mock:8091}
       # Mặc định: tài khoản sandbox công khai của VNPay.
       VNPAY_TMN_CODE: ${VNPAY_TMN_CODE:-KUHZ6TQJ}
       VNPAY_SECRET_KEY: ${VNPAY_SECRET_KEY:-K20SB7Q7577Q70YWF5I512BL3IX95TP4}

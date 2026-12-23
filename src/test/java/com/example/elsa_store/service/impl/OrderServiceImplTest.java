@@ -223,6 +223,23 @@ class OrderServiceImplTest {
         assertEquals(100_000, cart.getTotalAmount());
     }
 
+    @Test
+    void cardOrdersWaitForTheBankAndAreOnlineOnly() {
+        OrderRequest req = customerOrder();
+        req.setPaymentMethod(2L);
+        OrderResponse res = service.create(req);
+        assertEquals(MockCardPayments.METHOD_MOCK, res.getPaymentMethod());
+        assertEquals(PaymentStatus.CHO_THANH_TOAN, res.getPaymentStatus());
+
+        when(accessGuard.currentUser()).thenReturn(staff);
+        OrderRequest counter = OrderRequest.builder()
+                .items(new ArrayList<>(List.of(item(100L, 1))))
+                .paymentMethod(2L)
+                .build();
+        AppException ex = assertThrows(AppException.class, () -> service.create(counter));
+        assertEquals(ErrorCode.BAD_REQUEST, ex.getErrorCode());
+    }
+
     private Order placed(OrderStatus status, PaymentStatus payment) {
         Order order = new Order();
         order.setId(900L);

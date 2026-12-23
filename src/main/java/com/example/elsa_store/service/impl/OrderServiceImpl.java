@@ -184,8 +184,12 @@ public class OrderServiceImpl implements OrderService {
         order.setStore(store);
         order.setUser(buyer);
         order.setCustomer(customer);
-        boolean online = request.getPaymentMethod() != null && request.getPaymentMethod() == 1;
-        order.setPaymentMethod(online ? METHOD_VNPAY : METHOD_COD);
+        long method = request.getPaymentMethod() == null ? 0 : request.getPaymentMethod();
+        if (method == 2 && counterSale) {
+            throw new AppException(ErrorCode.BAD_REQUEST, "paymentMethod: card payment is for online orders only");
+        }
+        boolean online = method == 1 || method == 2;
+        order.setPaymentMethod(method == 1 ? METHOD_VNPAY : method == 2 ? MockCardPayments.METHOD_MOCK : METHOD_COD);
         order.setPaymentStatus(online ? PaymentStatus.CHO_THANH_TOAN : PaymentStatus.CHUA_THANH_TOAN);
         order.setItems(items);
         double shipping = counterSale ? 0 : PricingService.shippingFee(store, quote.total());

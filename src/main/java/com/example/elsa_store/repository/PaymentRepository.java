@@ -24,4 +24,19 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     Optional<Payment> findByTransactionCodeForUpdate(@Param("code") String code);
 
     List<Payment> findAllByOrder_IdOrderByIdDesc(Long orderId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select p from Payment p where p.id = :id")
+    Optional<Payment> findByIdForUpdate(@Param("id") Long id);
+
+    /** Thanh toán của phương thức {@code method} còn chờ kết quả, tạo trước {@code before} (cần tra cứu lại). */
+    @Query("""
+        select p.id from Payment p
+        where p.paymentMethod = :method
+          and p.status = com.example.elsa_store.constant.PaymentStatus.CHO_THANH_TOAN
+          and p.createdAt < :before
+        order by p.id
+    """)
+    List<Long> findPendingIds(@Param("method") String method, @Param("before") java.time.LocalDateTime before,
+                              org.springframework.data.domain.Pageable pageable);
 }

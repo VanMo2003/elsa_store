@@ -24,8 +24,20 @@ public class OrderRequest {
     /** Địa chỉ trong sổ địa chỉ của khách; hoặc gửi trực tiếp người nhận / SĐT / địa chỉ bên dưới. */
     private Long addressId;
 
-    /** 0 hoặc trống = thanh toán khi nhận hàng (COD); 1 = VNPay. */
+    /**
+     * 0 hoặc trống = thanh toán khi nhận hàng (COD); 1 = VNPay; 2 = thẻ giả lập (BE trừ tiền qua ngân hàng mô phỏng
+     * ngay khi đặt đơn, chỉ cho đơn online).
+     */
     private Long paymentMethod;
+
+    /**
+     * Chỉ dùng với thẻ giả lập: kịch bản của ngân hàng mô phỏng — SUCCESS, FAIL, SLOW (chậm quá thời gian chờ rồi mới
+     * thành công), SLOW_FAIL, ERROR. Trống = kịch bản mặc định của ngân hàng mô phỏng.
+     */
+    @jakarta.validation.constraints.Pattern(
+            regexp = "(?i)SUCCESS|FAIL|SLOW|SLOW_FAIL|ERROR",
+            message = "must be SUCCESS, FAIL, SLOW, SLOW_FAIL or ERROR")
+    private String paymentScenario;
 
     @Size(max = 100)
     private String receiverName;

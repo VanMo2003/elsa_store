@@ -9,6 +9,7 @@ import com.example.elsa_store.dto.response.OrderQuoteResponse;
 import com.example.elsa_store.dto.response.OrderResponse;
 import com.example.elsa_store.dto.response.PageResponse;
 import com.example.elsa_store.service.OrderService;
+import com.example.elsa_store.service.impl.MockCardPayments;
 import jakarta.validation.Valid;
 import com.example.elsa_store.dto.common.ApiResponse;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -29,10 +30,13 @@ public class OrderController {
 
     private final OrderService orderService;
     private final com.example.elsa_store.service.Reorders reorders;
+    private final MockCardPayments cardPayments;
 
-    public OrderController(OrderService orderService, com.example.elsa_store.service.Reorders reorders) {
+    public OrderController(OrderService orderService, com.example.elsa_store.service.Reorders reorders,
+                           MockCardPayments cardPayments) {
         this.orderService = orderService;
         this.reorders = reorders;
+        this.cardPayments = cardPayments;
     }
 
     /**
@@ -45,9 +49,18 @@ public class OrderController {
         return ApiResponse.ok(reorders.reorder(id, replace));
     }
 
+    /**
+     * Đặt đơn. Thẻ giả lập: sau khi đơn đã lưu, trừ tiền qua ngân hàng mô phỏng rồi trả đơn với trạng thái mới nhất
+     * (đã trả / đã huỷ vì thẻ bị từ chối / còn chờ khi ngân hàng chưa trả lời kịp).
+     */
     @PostMapping
     public ApiResponse<OrderResponse> create(@Valid @RequestBody OrderRequest request) {
-        return ApiResponse.ok(orderService.create(request));
+        OrderResponse created = orderService.create(request);
+        if (MockCardPayments.METHOD_MOCK.equals(created.getPaymentMethod())) {
+            cardPayments.charge(created.getId(), request.getPaymentScenario());
+            return ApiResponse.ok(orderService.getById(created.getId()));
+        }
+        return ApiResponse.ok(created);
     }
 
     /** Báo giá ở bước thanh toán (khuyến mãi, mã giảm giá, tồn kho) — không tạo đơn. */

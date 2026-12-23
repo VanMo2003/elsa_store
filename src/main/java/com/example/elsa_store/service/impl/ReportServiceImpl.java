@@ -806,7 +806,7 @@ public class ReportServiceImpl implements ReportService {
     static String paymentKey(String method) {
         if (method == null || method.isBlank()) return "OTHER";
         String key = method.trim().toUpperCase();
-        return key.equals("COD") || key.equals("VNPAY") ? key : "OTHER";
+        return key.equals("COD") || key.equals("VNPAY") || key.equals("MOCK") ? key : "OTHER";
     }
 
     private static void add(Map<String, double[]> target, String key, double count, double revenue) {

@@ -47,7 +47,8 @@ public class OrderExcelExporter {
                 text(row, c++, o.getCode());
                 date(row, c++, o.getOrderDate(), styles);
                 text(row, c++, statusLabel(o.getStatus()));
-                text(row, c++, "VNPAY".equals(o.getPaymentMethod()) ? "VNPay" : "COD");
+                text(row, c++, "VNPAY".equals(o.getPaymentMethod()) ? "VNPay"
+                        : MockCardPayments.METHOD_MOCK.equals(o.getPaymentMethod()) ? "Thẻ giả lập" : "COD");
                 text(row, c++, paymentLabel(o.getPaymentStatus()));
                 text(row, c++, o.getHandledBy() != null ? "Tại quầy" : "Online");
                 text(row, c++, customerName(o));

@@ -233,6 +233,7 @@ public class ExcelReportServiceImpl implements ExcelReportService {
         return switch (key == null ? "" : key) {
             case "COD" -> "Tiền mặt / COD";
             case "VNPAY" -> "VNPay";
+            case "MOCK" -> "Thẻ giả lập";
             case "ONLINE" -> "Khách đặt online";
             case "COUNTER" -> "Bán tại quầy";
             default -> "Khác";

@@ -58,6 +58,14 @@ app:
     pending-remind-hours: ${ORDER_PENDING_REMIND_HOURS:12}
     # Khách gửi yêu cầu trả hàng trong chừng này ngày sau khi đơn hoàn thành. 0 = tắt đổi trả.
     return-window-days: ${ORDER_RETURN_WINDOW_DAYS:7}
+  # Thẻ giả lập (demo): ngân hàng mô phỏng bank-mock chạy riêng như một ngân hàng bên ngoài (mặc định cổng 8091).
+  mock-bank:
+    base-url: ${BANK_URL:http://localhost:8091}
+    connect-timeout-ms: ${BANK_CONNECT_TIMEOUT_MS:2000}
+    # Quá chừng này mà ngân hàng chưa trả lời: đơn giữ "chờ thanh toán", không kết luận thành công / thất bại.
+    read-timeout-ms: ${BANK_READ_TIMEOUT_MS:3000}
+    # Chu kỳ tra cứu lại các thanh toán thẻ chưa có kết quả.
+    reconcile-ms: ${BANK_RECONCILE_MS:15000}
   # Nhắc khách còn hàng trong giỏ sau chừng này giờ không đổi giỏ (mỗi lần bỏ quên nhắc một lần). 0 = tắt.
   cart:
     reminder-hours: ${CART_REMINDER_HOURS:24}

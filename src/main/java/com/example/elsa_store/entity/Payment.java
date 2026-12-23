@@ -45,6 +45,14 @@ public class Payment extends BaseEntity {
     @Column(name = "bank_code", length = 30)
     private String bankCode;
 
+    /** Thẻ giả lập: kịch bản gửi cho ngân hàng mô phỏng (SUCCESS / FAIL / SLOW…); trống = kịch bản mặc định. */
+    @Column(name = "scenario", length = 20)
+    private String scenario;
+
+    /** Lời ngân hàng (thẻ giả lập): lý do từ chối, "đang chờ tra cứu lại" khi quá thời gian chờ… */
+    @Column(name = "message")
+    private String message;
+
     /** Mã kết quả VNPay ({@code vnp_ResponseCode}); "00" là thành công. */
     @Column(name = "response_code", length = 10)
     private String responseCode;

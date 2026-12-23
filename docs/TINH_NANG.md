@@ -1,4 +1,4 @@
-# TuDo — tổng hợp chức năng
+# Fashion Store — tổng hợp chức năng
 
 Tài liệu tóm tắt hệ thống theo **tác nhân** (dùng cho chương phân tích chức năng của báo cáo). Chi tiết kỹ thuật, quy
 tắc nghiệp vụ và cách chạy nằm trong `README.md` của BE và FE; bộ request Postman ở `postman/`. Phụ lục cuối liệt kê

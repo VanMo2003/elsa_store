@@ -1,4 +1,4 @@
-# Cài đặt TuDo trên máy mới — tự động từ đầu đến cuối
+# Cài đặt Fashion Store trên máy mới — tự động từ đầu đến cuối
 
 > **Dành cho trợ lý AI (Claude Code) chạy trên máy mới.** Người dùng chỉ đưa cho bạn **file này** và **file `db.sql`**
 > (dữ liệu mẫu). Bạn được **toàn quyền** cài đặt: tự chạy mọi lệnh, tự xử lý lỗi, tự chạy lại — **không hỏi người dùng**
@@ -14,7 +14,7 @@ Kết quả cuối cùng:
 | Vai trò | Tài khoản | Mật khẩu |
 |---|---|---|
 | Quản trị | `admin123` | `admin123` |
-| Chủ cửa hàng "TuDo" | `owner123` | `123456` (script đặt lại trên máy này) |
+| Chủ cửa hàng "Fashion Store" | `owner123` | `123456` (script đặt lại trên máy này) |
 | Khách | `user01`, `user02`, `user03` | `123456` |
 
 Dự án gồm 2 repo công khai (script tự clone):
@@ -121,7 +121,7 @@ D:\elsa\2_chay_app_Android.cmd
 File này bật máy ảo `Elsa_Pixel`, chờ máy ảo khởi động xong rồi `flutter run`. Lần build đầu mất 5–10 phút (Gradle tự tải
 Gradle, AGP, Kotlin và các gói Android còn thiếu). App trên máy ảo gọi BE ở `http://10.0.2.2:8080/tudo/api`.
 
-**Kiểm tra:** output có `Flutter run key commands`, app mở trang chủ có sản phẩm của "TuDo"; đăng nhập
+**Kiểm tra:** output có `Flutter run key commands`, app mở trang chủ có sản phẩm của "Fashion Store"; đăng nhập
 `user01` / `123456` được. Có thể chụp màn hình máy ảo để xác nhận:
 
 ```powershell
@@ -248,7 +248,7 @@ Tài liệu chi tiết: `elsa_store/README.md` (BE, API, biến môi trường),
 ## Phụ lục A — Script cài tự động (`C:\elsa_setup\cai_dat.ps1`)
 
 ```powershell
-# TuDo - tu cai dat moi truong + code + CSDL tren may Windows 10/11 moi, khong can thao tac tay.
+# Fashion Store - tu cai dat moi truong + code + CSDL tren may Windows 10/11 moi, khong can thao tac tay.
 # Chay lai nhieu lan van an toan: buoc nao da xong thi bo qua.
 # Log: <Root>\cai_dat.log ; xong thi tao <Root>\cai_dat.done (dong dau "OK" hoac "LOI: ...").
 param(

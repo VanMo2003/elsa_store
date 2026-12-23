@@ -1,7 +1,7 @@
 """Sinh Postman collection chạy trên DỮ LIỆU MẪU có sẵn (nạp từ file db.sql), khác bộ elsa_store.postman_collection.json
 (bộ đó tự tạo cửa hàng / khách mới từ đầu).
 
-Dùng các tài khoản có sẵn trong db.sql: admin123, owner123 (chủ "TuDo", id 1), user01 (khách). Sản phẩm / biến thể
+Dùng các tài khoản có sẵn trong db.sql: admin123, owner123 (chủ "Fashion Store", id 1), user01 (khách). Sản phẩm / biến thể
 được chọn tự động (biến thể đang theo dõi tồn kho và còn hàng) nên không phụ thuộc id cố định.
 
 python postman/build_sample_collection.py postman/elsa_store_sample_data.postman_collection.json
@@ -132,7 +132,7 @@ step(F6, "Báo cáo vi phạm chờ xử lý", "GET", "/violations", token="admi
 
 def build():
     data = bc.build()
-    data["info"]["name"] = "TuDo API — dữ liệu mẫu (db.sql)"
+    data["info"]["name"] = "Fashion Store API — dữ liệu mẫu (db.sql)"
     data["info"]["description"] = (
         "Chạy trên CSDL đã nạp db.sql. Trước khi chạy: mở tab Variables, điền ownerPassword (mật khẩu owner123); "
         "nếu BE không ở localhost:8080 thì sửa baseUrl. Chạy tuần tự bằng Collection Runner: thư mục 0 lấy token, "

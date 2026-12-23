@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "TuDo API — dữ liệu mẫu (db.sql)",
+    "name": "Fashion Store API — dữ liệu mẫu (db.sql)",
     "description": "Chạy trên CSDL đã nạp db.sql. Trước khi chạy: mở tab Variables, điền ownerPassword (mật khẩu owner123); nếu BE không ở localhost:8080 thì sửa baseUrl. Chạy tuần tự bằng Collection Runner: thư mục 0 lấy token, các request sau tự dùng token / id đã lưu. Cả bộ sẽ đặt 1 đơn mới cho user01 và hoàn thành đơn đó.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

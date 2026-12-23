@@ -372,7 +372,7 @@ def build():
         {v for st in S for v, _, _ in st["saves"]})
     return {
         "info": {
-            "name": "TuDo API",
+            "name": "Fashion Store API",
             "description": "Bộ request đầy đủ cho elsa_store: chạy tuần tự từ trên xuống (Collection Runner) — mỗi request "
                            "tự lưu id / token vào Collection Variables cho bước sau. Mỗi lần chạy sinh runSuffix mới nên "
                            "chạy lại không trùng tên. Thư mục 6 có 2 request cần mã OTP nhập tay (biến resetCode).",

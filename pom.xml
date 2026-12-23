@@ -12,7 +12,7 @@
 	<artifactId>elsa_store</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>tudo</name>
-	<description>TuDo - ứng dụng bán hàng đa cửa hàng (một ứng dụng Spring Boot)</description>
+	<description>Fashion Store - ứng dụng bán hàng đa cửa hàng (một ứng dụng Spring Boot)</description>
 	<url/>
 	<licenses>
 		<license/>

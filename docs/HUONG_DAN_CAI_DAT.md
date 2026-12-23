@@ -1,4 +1,4 @@
-# Hướng dẫn cài đặt và cấu hình TuDo
+# Hướng dẫn cài đặt và cấu hình Fashion Store
 
 Tài liệu gồm cả hai phần: **BE** (Spring Boot, repo `elsa_store`) và **FE** (Flutter, repo `elsa_store_fe`). Có hai cách
 chạy:
@@ -71,7 +71,7 @@ openssl rand -base64 64
 **Gmail App Password**
 
 1. Vào <https://myaccount.google.com/security>, bật **Xác minh 2 bước**.
-2. Mở **Mật khẩu ứng dụng** (App passwords), tạo mật khẩu tên "TuDo" và chép chuỗi 16 ký tự.
+2. Mở **Mật khẩu ứng dụng** (App passwords), tạo mật khẩu tên "Fashion Store" và chép chuỗi 16 ký tự.
 3. Điền như sau:
    - `MAIL_USERNAME` = địa chỉ Gmail.
    - `MAIL_PASSWORD` = chuỗi 16 ký tự (bỏ dấu cách).

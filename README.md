@@ -1,8 +1,8 @@
-# TuDo — backend (elsa_store)
+# Fashion Store — backend (elsa_store)
 
 > Tổng hợp chức năng theo vai trò, tác vụ tự động, thông báo, dữ liệu và danh sách API: [`docs/TINH_NANG.md`](docs/TINH_NANG.md).
 
-Backend Spring Boot 3.5 / Java 21 của ứng dụng bán hàng thời trang TuDo (đồ án tốt nghiệp).
+Backend Spring Boot 3.5 / Java 21 của ứng dụng bán hàng thời trang Fashion Store (đồ án tốt nghiệp).
 API nằm dưới `/tudo/api`, dùng MySQL, xác thực JWT, thanh toán VNPay, email (Spring Mail) và
 thông báo đẩy (Firebase Cloud Messaging), chat thời gian thực giữa khách và cửa hàng (WebSocket) và trợ lý
 AI gợi ý sản phẩm (Google Gemini). Toàn bộ nghiệp vụ (tài khoản, sản phẩm, kho, đơn hàng, thanh toán, báo cáo, chat,
@@ -666,7 +666,7 @@ Hibernate cũ tạo cho cột số, rồi đổi cột `users.role` kiểu số 
 trạng thái mới như `DANG_GIAO`, và gỡ các ràng buộc `check (… in ('A','B'))` mà Hibernate tạo cho cột enum lưu dạng chuỗi
 trên CSDL mới (nếu không, giá trị thêm ở bản sau bị MySQL từ chối); sau đó
 `LegacyDataMigration` gom sản phẩm, nhà cung cấp, khuyến mãi, phiếu nhập, đơn hàng và nhân sự chưa thuộc cửa
-hàng nào vào cửa hàng mặc định **"TuDo"** (tạo chủ `owner123` / `owner123` nếu chưa có — hãy đổi mật
+hàng nào vào cửa hàng mặc định **"Fashion Store"** (tạo chủ `owner123` / `owner123` nếu chưa có — hãy đổi mật
 khẩu ngay). Hai bước đều chạy lại an toàn nhiều lần.
 
 ## Chạy bằng Docker

@@ -13,6 +13,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -90,16 +91,38 @@ public class MockBankClient {
         } catch (HttpServerErrorException e) {
             log.warn("Mock bank answered {}", e.getStatusCode());
             return new Result(Kind.BANK_ERROR, null, "Ngân hàng báo lỗi " + e.getStatusCode().value());
-        } catch (ResourceAccessException e) {
-            Throwable cause = e.getMostSpecificCause();
-            boolean timeout = cause instanceof SocketTimeoutException
-                            && cause.getMessage() != null
-                            && cause.getMessage().toLowerCase().contains("read")
-                    || cause instanceof HttpTimeoutException;
-            log.warn("Mock bank call failed: {} ({})", timeout ? "timeout" : "not reached", cause.toString());
-            return timeout
-                    ? new Result(Kind.TIMEOUT, null, "Ngân hàng không phản hồi trong thời gian chờ")
-                    : new Result(Kind.NOT_REACHED, null, "Không kết nối được ngân hàng");
+        } catch (RestClientException e) {
+            // Quá thời gian chờ có thể xảy ra lúc chờ kết nối, lúc chờ phản hồi hoặc lúc đang đọc thân phản hồi (khi đó
+            // Spring bọc trong RestClientException chứ không phải ResourceAccessException): xét cả chuỗi nguyên nhân.
+            Kind kind = classify(e);
+            log.warn("Mock bank call failed: {} ({})", kind, e.getMostSpecificCause().toString());
+            return switch (kind) {
+                case TIMEOUT -> new Result(Kind.TIMEOUT, null, "Ngân hàng không phản hồi trong thời gian chờ");
+                case NOT_REACHED -> new Result(Kind.NOT_REACHED, null, "Không kết nối được ngân hàng");
+                default -> new Result(Kind.BANK_ERROR, null, "Ngân hàng trả lời không hợp lệ");
+            };
         }
+    }
+
+    /**
+     * Đọc quá thời gian chờ → TIMEOUT (yêu cầu có thể đã tới ngân hàng). Không kết nối được (kể cả quá thời gian chờ kết
+     * nối) → NOT_REACHED (yêu cầu chắc chắn chưa tới). Còn lại → BANK_ERROR (không kết luận, tra cứu lại sau).
+     */
+    static Kind classify(Throwable error) {
+        for (Throwable t = error; t != null; t = t.getCause() == t ? null : t.getCause()) {
+            if (t instanceof SocketTimeoutException) {
+                String message = t.getMessage() == null ? "" : t.getMessage().toLowerCase();
+                return message.contains("connect") ? Kind.NOT_REACHED : Kind.TIMEOUT;
+            }
+            if (t instanceof HttpTimeoutException) {
+                return Kind.TIMEOUT;
+            }
+            if (t instanceof java.net.ConnectException
+                    || t instanceof java.net.UnknownHostException
+                    || t instanceof java.net.NoRouteToHostException) {
+                return Kind.NOT_REACHED;
+            }
+        }
+        return error instanceof ResourceAccessException ? Kind.NOT_REACHED : Kind.BANK_ERROR;
     }
 }

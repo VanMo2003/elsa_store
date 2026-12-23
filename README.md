@@ -289,7 +289,8 @@ trừ kho và không tạo đơn — app dùng để hiện màn thanh toán.
 ### Thẻ giả lập (demo)
 
 Ngân hàng mô phỏng `bank_mock` (thư mục `../bank_mock`, Spring Boot nhỏ, cổng 8091) đóng vai một ngân hàng **bên ngoài**
-như VNPay: `cd ../bank_mock && ./mvnw spring-boot:run` (hoặc `docker compose up` đã kèm `bank-mock`). BE gọi nó ở
+như VNPay: `./mvnw -f ../bank_mock/pom.xml spring-boot:run` (chạy từ thư mục này; hoặc `docker compose up` đã kèm
+`bank-mock`). BE gọi nó ở
 `BANK_URL` (mặc định `http://localhost:8091`).
 
 - `POST /orders` với `paymentMethod: 2`: đơn được lưu và giữ hàng như mọi đơn (`paymentStatus = CHO_THANH_TOAN`); sau

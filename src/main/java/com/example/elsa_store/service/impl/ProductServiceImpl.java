@@ -294,6 +294,24 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional(readOnly = true)
+    public PageResponse<ProductResponse> pagePublic(Long categoryId, Long storeId, int page, int size) {
+        return com.example.elsa_store.utils.Paging.map(
+                productRepository.pagePublic(categoryId, storeId, com.example.elsa_store.utils.Paging.of(page, size)),
+                catalog::products);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public PageResponse<ProductResponse> pageMine(String keyword, Integer status, Long categoryId, int page, int size) {
+        Store store = accessGuard.requireStoreMember();
+        return com.example.elsa_store.utils.Paging.map(
+                productRepository.pageOfStore(store.getId(), com.example.elsa_store.utils.Paging.likePattern(keyword),
+                        status, categoryId, com.example.elsa_store.utils.Paging.of(page, size)),
+                catalog::products);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<ProductResponse> getMine() {
         Store store = accessGuard.requireStoreMember();
         return catalog.products(productRepository.findAllByStore_Id(store.getId()));

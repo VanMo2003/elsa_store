@@ -14,6 +14,10 @@ public interface PurchaseOrderService {
     /** {@code status} null = mọi trạng thái; {@code storeId} chỉ ADMIN dùng (null = toàn hệ thống). */
     List<PurchaseOrderResponse> list(Integer status, Long storeId);
 
+    /** Bản phân trang của {@link #list}, tìm theo mã phiếu / nhà cung cấp. */
+    com.example.elsa_store.dto.response.PageResponse<PurchaseOrderResponse> page(
+            Integer status, Long storeId, String keyword, int page, int size);
+
     PurchaseOrderResponse get(Long id);
 
     PurchaseOrderResponse create(PurchaseOrderRequest request);

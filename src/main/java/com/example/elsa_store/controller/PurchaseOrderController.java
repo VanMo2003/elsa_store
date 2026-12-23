@@ -30,6 +30,17 @@ public class PurchaseOrderController {
         return ApiResponse.ok(purchaseOrderService.list(status, storeId));
     }
 
+    /** Bản phân trang của {@code GET /purchase-orders}, tìm theo mã phiếu / nhà cung cấp. */
+    @GetMapping("/page")
+    public ApiResponse<com.example.elsa_store.dto.response.PageResponse<PurchaseOrderResponse>> page(
+            @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) Long storeId,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ApiResponse.ok(purchaseOrderService.page(status, storeId, keyword, page, size));
+    }
+
     @GetMapping("/{id}")
     public ApiResponse<PurchaseOrderResponse> getById(@PathVariable Long id) {
         return ApiResponse.ok(purchaseOrderService.get(id));

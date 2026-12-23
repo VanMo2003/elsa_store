@@ -5,7 +5,10 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "order_items")
+@Table(
+        name = "order_items",
+        // Dòng đơn đổi gần đây theo thứ tự (updated_at, id).
+        indexes = @Index(name = "idx_order_item_updated", columnList = "updated_at, id"))
 @Getter
 @Setter
 @NoArgsConstructor

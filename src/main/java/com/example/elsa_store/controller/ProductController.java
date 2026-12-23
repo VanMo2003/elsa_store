@@ -77,6 +77,30 @@ public class ProductController {
         return ApiResponse.ok(productService.getMine());
     }
 
+    /** Bản phân trang của {@code GET /products} (cuộn tải thêm ở trang chủ / danh mục). */
+    @GetMapping("/page")
+    public ApiResponse<PageResponse<ProductResponse>> page(
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(required = false) Long storeId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ApiResponse.ok(productService.pagePublic(categoryId, storeId, page, size));
+    }
+
+    /**
+     * Bản phân trang của {@code GET /products/mine}, tìm trên máy chủ. {@code status}: 1 đang bán, 0 ẩn;
+     * {@code categoryId}: lọc theo danh mục (gồm danh mục con).
+     */
+    @GetMapping("/mine/page")
+    public ApiResponse<PageResponse<ProductResponse>> pageMine(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) Long categoryId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ApiResponse.ok(productService.pageMine(keyword, status, categoryId, page, size));
+    }
+
     @GetMapping
     public ApiResponse<List<ProductResponse>> getAll(
             @RequestParam(required = false) Long categoryId, @RequestParam(required = false) Long storeId) {

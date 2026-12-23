@@ -42,4 +42,10 @@ public interface ProductService {
     /** Sản phẩm hay được mua cùng (chung đơn) với sản phẩm này; chỉ sản phẩm đang bán. */
     List<ProductResponse> boughtTogether(Long productId, int size);
     PageResponse<ProductResponse> search(ProductSearchRequest request);
+
+    /** Trang sản phẩm đang bán (công khai), lọc theo danh mục / cửa hàng như {@code GET /products}. */
+    PageResponse<ProductResponse> pagePublic(Long categoryId, Long storeId, int page, int size);
+
+    /** Trang sản phẩm của cửa hàng người gọi (kể cả đang ẩn), tìm theo tên / danh mục / mô tả. */
+    PageResponse<ProductResponse> pageMine(String keyword, Integer status, Long categoryId, int page, int size);
 }

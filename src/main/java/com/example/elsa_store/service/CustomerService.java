@@ -19,6 +19,9 @@ public interface CustomerService {
     /** Khách của cửa hàng người gọi (đã mua ở đó hoặc do cửa hàng tạo); ADMIN xem tất cả. */
     List<CustomerResponse> getAll();
 
+    /** Bản phân trang của {@link #getAll()}, tìm trên máy chủ theo tên / số điện thoại / email. */
+    com.example.elsa_store.dto.response.PageResponse<CustomerResponse> page(String keyword, int page, int size);
+
     /** Tìm khách theo số điện thoại — nhân viên tra cứu trước khi tạo hồ sơ mới. */
     List<CustomerResponse> searchByPhone(String phone);
 

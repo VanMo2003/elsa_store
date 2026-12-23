@@ -12,7 +12,16 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "orders")
+@Table(
+        name = "orders",
+        indexes = {
+            // Danh sách đơn / đếm theo trạng thái của một cửa hàng, mới nhất trước (GET /orders/page, /orders/counts).
+            @Index(name = "idx_order_store_status", columnList = "store_id, status, id"),
+            // Đơn đổi gần đây theo thứ tự (updated_at, id).
+            @Index(name = "idx_order_updated", columnList = "updated_at, id"),
+            // Việc định kỳ: đơn thẻ giả lập / VNPay còn chờ thanh toán.
+            @Index(name = "idx_order_payment_pending", columnList = "payment_method, payment_status, order_date")
+        })
 @Getter
 @Setter
 @NoArgsConstructor

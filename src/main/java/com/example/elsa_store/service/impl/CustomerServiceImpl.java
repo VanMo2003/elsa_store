@@ -96,6 +96,17 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     @Transactional(readOnly = true)
+    public com.example.elsa_store.dto.response.PageResponse<CustomerResponse> page(String keyword, int page, int size) {
+        User current = accessGuard.currentUser();
+        Long storeId = current.getRole() == Role.ADMIN ? null : accessGuard.requireStoreMember().getId();
+        return com.example.elsa_store.utils.Paging.map(
+                customerRepository.pageOfStore(storeId, com.example.elsa_store.utils.Paging.likePattern(keyword),
+                        com.example.elsa_store.utils.Paging.of(page, size)),
+                list -> list.stream().map(CustomerMapper::toResponse).toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<CustomerResponse> searchByPhone(String phone) {
         Store store = accessGuard.requireStoreMember();
         // Chỉ tra cứu được hồ sơ khách vãng lai của cửa hàng mình và khách có tài khoản (để gắn vào đơn tại quầy).

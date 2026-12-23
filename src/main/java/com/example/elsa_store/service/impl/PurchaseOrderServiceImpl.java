@@ -65,7 +65,25 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
 
     @Override
     @Transactional(readOnly = true)
+    public com.example.elsa_store.dto.response.PageResponse<PurchaseOrderResponse> page(
+            Integer status, Long storeId, String keyword, int page, int size) {
+        Long scope = listScope(storeId);
+        return com.example.elsa_store.utils.Paging.map(
+                purchaseOrderRepository.page(scope, status, com.example.elsa_store.utils.Paging.likePattern(keyword),
+                        com.example.elsa_store.utils.Paging.of(page, size)),
+                list -> list.stream().map(p -> toResponse(p, false)).toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<PurchaseOrderResponse> list(Integer status, Long storeId) {
+        return purchaseOrderRepository.search(listScope(storeId), status).stream()
+                .map(p -> toResponse(p, false))
+                .toList();
+    }
+
+    /** ADMIN xem cửa hàng được chọn hoặc tất cả; chủ / quản lý chỉ cửa hàng mình. */
+    private Long listScope(Long storeId) {
         Long scope;
         if (accessGuard.currentUser().getRole() == Role.ADMIN) {
             if (storeId != null && !storeRepository.existsById(storeId)) {
@@ -78,7 +96,7 @@ public class PurchaseOrderServiceImpl implements PurchaseOrderService {
                 throw new AppException(ErrorCode.UN_AUTHORIZED);
             }
         }
-        return purchaseOrderRepository.search(scope, status).stream().map(p -> toResponse(p, false)).toList();
+        return scope;
     }
 
     @Override

@@ -112,6 +112,15 @@ public class CustomerController {
         return ApiResponse.ok(customerService.getById(id));
     }
 
+    /** Bản phân trang của {@code GET /customers}, tìm theo tên / số điện thoại / email. */
+    @GetMapping("/page")
+    public ApiResponse<com.example.elsa_store.dto.response.PageResponse<CustomerResponse>> page(
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ApiResponse.ok(customerService.page(keyword, page, size));
+    }
+
     /** Khách của cửa hàng người gọi. */
     @GetMapping
     public ApiResponse<List<CustomerResponse>> getAll() {

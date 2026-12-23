@@ -17,6 +17,9 @@ public interface StoreMemberService {
 
     UserResponse update(Long id, StoreMemberUpdateRequest req);
 
+    /** Đặt mật khẩu mới cho nhân sự; mọi phiên đăng nhập cũ của người đó hết hiệu lực. */
+    void resetPassword(Long id, String newPassword);
+
     /** Xoá nếu chưa có đơn nào gắn với tài khoản, ngược lại khoá tài khoản. */
     void delete(Long id);
 }

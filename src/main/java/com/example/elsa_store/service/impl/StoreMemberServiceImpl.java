@@ -17,6 +17,7 @@ import com.example.elsa_store.repository.UserRepository;
 import com.example.elsa_store.security.AccessGuard;
 import com.example.elsa_store.service.StoreMemberService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +35,7 @@ public class StoreMemberServiceImpl implements StoreMemberService {
     private final DeviceTokenRepository deviceTokenRepository;
     private final UserAccountFactory accountFactory;
     private final AccessGuard accessGuard;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UserResponse create(StoreMemberRequest req) {
@@ -88,6 +90,17 @@ public class StoreMemberServiceImpl implements StoreMemberService {
             member.setEnabled(req.getEnabled());
         }
         return UserMapper.toResponse(userRepository.save(member), store);
+    }
+
+    @Override
+    public void resetPassword(Long id, String newPassword) {
+        Store store = accessGuard.requireStoreManager();
+        // Cùng quy tắc với sửa / xoá: chủ cấp lại cho mọi người, quản lý chỉ cho nhân viên, không ai đụng tới chủ.
+        User member = manageable(id, store);
+        member.setPassword(passwordEncoder.encode(newPassword));
+        // Đăng xuất mọi thiết bị đang dùng mật khẩu cũ.
+        member.markCredentialsChanged();
+        userRepository.save(member);
     }
 
     @Override

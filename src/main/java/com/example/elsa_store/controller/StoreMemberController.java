@@ -1,6 +1,7 @@
 package com.example.elsa_store.controller;
 
 import com.example.elsa_store.dto.common.ApiResponse;
+import com.example.elsa_store.dto.request.StoreMemberPasswordRequest;
 import com.example.elsa_store.dto.request.StoreMemberRequest;
 import com.example.elsa_store.dto.request.StoreMemberUpdateRequest;
 import com.example.elsa_store.dto.response.UserResponse;
@@ -33,6 +34,13 @@ public class StoreMemberController {
     public ApiResponse<UserResponse> update(
             @PathVariable Long id, @Valid @RequestBody StoreMemberUpdateRequest req) {
         return ApiResponse.ok(storeMemberService.update(id, req));
+    }
+
+    /** Cấp lại mật khẩu cho nhân sự: chủ cho quản lý / nhân viên, quản lý cho nhân viên. */
+    @PutMapping("/{id}/password")
+    public ApiResponse<Void> resetPassword(@PathVariable Long id, @Valid @RequestBody StoreMemberPasswordRequest req) {
+        storeMemberService.resetPassword(id, req.getNewPassword());
+        return ApiResponse.ok(null);
     }
 
     @DeleteMapping("/{id}")

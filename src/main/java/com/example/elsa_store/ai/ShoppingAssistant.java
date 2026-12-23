@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Trợ lý mua sắm Elsa: khách hỏi một câu ("giày chạy bộ dưới 1 triệu", "áo đi biển màu sáng") và nhận lời tư vấn kèm
+ * Trợ lý mua sắm Fashion Store: khách hỏi một câu ("giày chạy bộ dưới 1 triệu", "áo đi biển màu sáng") và nhận lời tư vấn kèm
  * thẻ sản phẩm thật từ mọi cửa hàng đã duyệt, không cần mở cuộc trò chuyện với cửa hàng nào. Không lưu gì trên máy
  * chủ: app giữ lịch sử và gửi kèm vài lượt gần nhất.
  */

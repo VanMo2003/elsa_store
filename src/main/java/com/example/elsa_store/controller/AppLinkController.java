@@ -31,7 +31,7 @@ public class AppLinkController {
             <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>Mở Elsa Store</title>
+            <title>Mở Fashion Store</title>
             <style>
             body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
                     background: #F5F5F5; color: #212121;
@@ -51,10 +51,10 @@ public class AppLinkController {
             <body>
             <main>
             <div class="mark">E</div>
-            <h1>Đang mở Elsa Store…</h1>
+            <h1>Đang mở Fashion Store…</h1>
             <p>Nếu ứng dụng không tự mở, hãy nhấn nút bên dưới. Tài khoản của bạn vẫn được lưu đăng nhập trong ứng dụng.</p>
             <a id="open" href="%s">Mở ứng dụng</a>
-            <small>Mở liên kết này trên điện thoại đã cài Elsa Store.</small>
+            <small>Mở liên kết này trên điện thoại đã cài Fashion Store.</small>
             </main>
             <script>
             var button = document.getElementById("open");

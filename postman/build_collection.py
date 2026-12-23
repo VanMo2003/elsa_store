@@ -34,13 +34,13 @@ step(F1, "Đăng nhập ADMIN", "POST", "/auth/login", body={"username": "admin1
      saves=[("adminToken", "j.data.accessToken", lambda j: j["data"]["accessToken"])],
      note="Tài khoản ADMIN mặc định tạo khi BE khởi động. Request đầu tiên cũng sinh runSuffix để tên không trùng giữa các lần chạy.")
 step(F1, "Đăng ký mở cửa hàng (công khai)", "POST", "/store-registrations",
-     body={"username": "own{{runSuffix}}", "password": "123456", "storeName": "Elsa Demo {{runSuffix}}",
+     body={"username": "own{{runSuffix}}", "password": "123456", "storeName": "Fashion Demo {{runSuffix}}",
            "description": "Cửa hàng thử Postman", "ownerName": "Chủ Demo", "email": "own{{runSuffix}}@example.com",
            "phone": "0911000000", "address": "1 Nguyễn Huệ, Q1"})
 step(F1, "ADMIN: hồ sơ chờ duyệt", "GET", "/store-registrations", token="adminToken",
      query={"status": "PENDING", "size": "50"},
-     saves=[("storeId", "j.data.content.find(s => s.name === 'Elsa Demo ' + pm.collectionVariables.get('runSuffix')).id",
-             lambda j, v: [s for s in j["data"]["content"] if s["name"] == "Elsa Demo " + v["runSuffix"]][0]["id"])])
+     saves=[("storeId", "j.data.content.find(s => s.name === 'Fashion Demo ' + pm.collectionVariables.get('runSuffix')).id",
+             lambda j, v: [s for s in j["data"]["content"] if s["name"] == "Fashion Demo " + v["runSuffix"]][0]["id"])])
 step(F1, "ADMIN: duyệt cửa hàng", "PUT", "/store-registrations/{{storeId}}/approve", token="adminToken")
 step(F1, "ADMIN: thêm banner trang chủ", "POST", "/banners", token="adminToken",
      body={"title": "Sale cuối tuần {{runSuffix}}", "subtitle": "Giày chạy giảm đến 30%", "linkType": "SEARCH",
@@ -187,7 +187,7 @@ step(F3, "Cửa hàng: đánh giá chưa trả lời", "GET", "/reviews/store", 
 step(F3, "AI soạn phản hồi đánh giá (bản nháp)", "POST", "/ai/reviews/{{reviewId}}/suggest-reply", token="staffToken",
      note="Chỉ trả bản nháp {text, ai, notice}; gửi thật bằng PUT /reviews/{id}/reply. Không có AI: mẫu theo số sao.")
 step(F3, "Cửa hàng trả lời đánh giá", "PUT", "/reviews/{{reviewId}}/reply", token="staffToken",
-     body={"reply": "Cảm ơn bạn đã ủng hộ Elsa!"})
+     body={"reply": "Cảm ơn bạn đã ủng hộ Fashion Store!"})
 step(F3, "Khách hỏi về sản phẩm", "POST", "/products/{{productId}}/questions", token="customerToken",
      body={"question": "Giày có size 45 không?"},
      saves=[("questionId", "j.data.id", lambda j: j["data"]["id"])],
@@ -202,7 +202,7 @@ step(F3, "Hỏi đáp của sản phẩm (công khai, chỉ câu đã trả lờ
 step(F3, "\"Khách nói gì\": AI tóm tắt đánh giá (công khai)", "GET", "/ai/products/{{productId}}/review-digest",
      note="Cần ≥ 3 đánh giá có nhận xét, chưa đủ thì data = null. Lưu lại, chỉ viết lại khi có đánh giá mới / sửa / xoá.")
 step(F3, "Cửa hàng: thêm câu trả lời nhanh cho chat", "POST", "/chat/quick-replies", token="staffToken",
-     body={"title": "Chào khách", "content": "Dạ Elsa chào bạn, bạn cần tư vấn size nào ạ?"})
+     body={"title": "Chào khách", "content": "Dạ Fashion Store chào bạn, bạn cần tư vấn size nào ạ?"})
 step(F3, "Cửa hàng: danh sách câu trả lời nhanh", "GET", "/chat/quick-replies", token="ownerToken")
 step(F3, "Khách báo cáo sản phẩm vi phạm", "POST", "/products/{{productId}}/violations", token="customerToken",
      body={"reason": "WRONG_DESCRIPTION", "note": "Màu thực tế khác ảnh"},

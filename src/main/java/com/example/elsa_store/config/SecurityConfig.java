@@ -65,7 +65,7 @@ public class SecurityConfig {
         "/payment/vnpay-ipn"
     };
     // "/users": khách tự đăng ký; "/store-registrations": đăng ký mở cửa hàng (chờ ADMIN duyệt);
-    // "/ai/ask": trợ lý mua sắm Elsa, khách chưa đăng nhập vẫn hỏi được (giới hạn lượt theo IP).
+    // "/ai/ask": trợ lý mua sắm Fashion Store, khách chưa đăng nhập vẫn hỏi được (giới hạn lượt theo IP).
     private final String[] PUBLIC_ENDPOINT_POST = {
         "/users",
         "/store-registrations",

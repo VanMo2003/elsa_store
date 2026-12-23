@@ -29,7 +29,7 @@ import java.util.TreeMap;
  * tìm sản phẩm qua công cụ {@code search_products}. Trợ lý không được tự bịa giá, mẫu mã hay tồn kho — mọi con số nó
  * nói ra đều lấy từ đây. Việc chấm điểm khớp là mã Java thuần ({@link #rank}), mô hình chỉ đưa ra từ khoá.
  *
- * <p>Phạm vi: {@code storeId} khác null = một cửa hàng (chat); null = mọi cửa hàng đã duyệt (trợ lý mua sắm Elsa).
+ * <p>Phạm vi: {@code storeId} khác null = một cửa hàng (chat); null = mọi cửa hàng đã duyệt (trợ lý mua sắm Fashion Store).
  * Mọi hàm đọc quan hệ lazy nên chạy trong transaction chỉ đọc, kể cả khi gọi từ luồng nền của trợ lý.
  */
 @Service
@@ -111,7 +111,7 @@ public class ProductKnowledge {
         List<Item> items = items(storeId);
         StringBuilder out = new StringBuilder();
         if (storeId == null) {
-            out.append("HỒ SƠ ELSA STORE (sàn bán thời trang nhiều cửa hàng)\n");
+            out.append("HỒ SƠ FASHION STORE (sàn bán thời trang nhiều cửa hàng)\n");
             Map<String, Integer> byStore = new TreeMap<>();
             items.forEach(i -> byStore.merge(i.storeName() == null ? "(chưa rõ)" : i.storeName(), 1, Integer::sum));
             out.append("Cửa hàng đang bán (số sản phẩm):\n");

@@ -53,7 +53,7 @@ public class AiController {
     }
 
     /**
-     * Trợ lý mua sắm Elsa: hỏi một câu, nhận lời tư vấn kèm thẻ sản phẩm. Công khai như phần duyệt cửa hàng; giới hạn lượt
+     * Trợ lý mua sắm Fashion Store: hỏi một câu, nhận lời tư vấn kèm thẻ sản phẩm. Công khai như phần duyệt cửa hàng; giới hạn lượt
      * theo tài khoản, hoặc theo IP khi chưa đăng nhập.
      */
     @PostMapping("/ask")

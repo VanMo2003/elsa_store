@@ -44,7 +44,7 @@ public class ProductCopywriter {
 
     private static final String RULES =
             """
-			Bạn là người viết nội dung bán hàng cho cửa hàng thời trang trên ứng dụng Elsa Store. Viết phần MÔ TẢ SẢN PHẨM hiển thị cho khách trên trang sản phẩm.
+			Bạn là người viết nội dung bán hàng cho cửa hàng thời trang trên ứng dụng Fashion Store. Viết phần MÔ TẢ SẢN PHẨM hiển thị cho khách trên trang sản phẩm.
 			Quy tắc:
 			- Tiếng Việt, 70–140 từ, giọng gần gũi, rõ ràng; văn bản thường, không markdown, không emoji, không tiêu đề.
 			- Câu mở đầu nói sản phẩm là gì và hợp với ai / dịp nào. Sau đó 3–4 dòng ngắn bắt đầu bằng "• " nêu điểm nổi bật, màu và cỡ có sẵn (nếu dữ liệu có). Kết bằng một câu mời khách chọn màu / cỡ hoặc nhắn cửa hàng để được tư vấn.

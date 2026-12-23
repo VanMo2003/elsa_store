@@ -204,7 +204,7 @@ public final class NotificationMessages {
     public static Message referralReward(String friendName, int coins) {
         return new Message(
                 "Bạn nhận " + String.format(java.util.Locale.ROOT, "%,d", coins).replace(',', '.') + " xu giới thiệu",
-                "Bạn " + friendName + " đã hoàn thành đơn đầu tiên nhờ mã giới thiệu của bạn. Cảm ơn bạn đã giới thiệu Elsa Store!");
+                "Bạn " + friendName + " đã hoàn thành đơn đầu tiên nhờ mã giới thiệu của bạn. Cảm ơn bạn đã giới thiệu Fashion Store!");
     }
 
     /** Cho cửa hàng: các đơn chờ xác nhận quá {@code hours} giờ (gộp một tin). */
@@ -284,7 +284,7 @@ public final class NotificationMessages {
                 : " Bạn nhận được " + NumberFormat.getIntegerInstance(VI).format(coins) + " xu cho lần mua sau.";
         return new Message(
                 "Đơn hàng đã hoàn thành",
-                "Đơn " + order.getCode() + " đã hoàn thành. Cảm ơn bạn đã mua sắm tại Elsa Store." + reward);
+                "Đơn " + order.getCode() + " đã hoàn thành. Cảm ơn bạn đã mua sắm tại Fashion Store." + reward);
     }
 
     public static Message paymentSuccess(Order order) {
@@ -334,7 +334,7 @@ public final class NotificationMessages {
         return new Message(
                 resolved ? "Cảm ơn bạn đã báo cáo vi phạm" : "Báo cáo vi phạm đã được xem xét",
                 (resolved
-                        ? "Elsa Store đã xử lý báo cáo về " + report.getProduct().getName() + "."
+                        ? "Fashion Store đã xử lý báo cáo về " + report.getProduct().getName() + "."
                         : "Báo cáo về " + report.getProduct().getName() + " chưa đủ cơ sở để xử lý.") + note);
     }
 
@@ -350,7 +350,7 @@ public final class NotificationMessages {
 
     public static Message storeSuspended(Store store, String reason) {
         return new Message(
-                store.getName() + " bị tạm ngừng trên Elsa Store",
+                store.getName() + " bị tạm ngừng trên Fashion Store",
                 "Lý do: " + shorten(reason, 160) + " Khách không thấy cửa hàng và không đặt được đơn mới; bạn vẫn xử lý "
                         + "các đơn đang có. Liên hệ quản trị viên để được mở lại.");
     }

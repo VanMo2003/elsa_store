@@ -47,7 +47,7 @@ public class ReviewDigestWriter {
 
     private static final String RULES =
             """
-			Bạn tóm tắt đánh giá của khách về một sản phẩm thời trang trên ứng dụng Elsa Store, để người mua sau biết nhanh khách đã mua nói gì. Đọc các đánh giá rồi gọi write_digest.
+			Bạn tóm tắt đánh giá của khách về một sản phẩm thời trang trên ứng dụng Fashion Store, để người mua sau biết nhanh khách đã mua nói gì. Đọc các đánh giá rồi gọi write_digest.
 			Quy tắc:
 			- Tiếng Việt, khách quan, ngắn gọn; văn bản thường, không markdown, không emoji; không nêu tên hay thông tin cá nhân của khách.
 			- summary: 1–2 câu về cảm nhận chung (ví dụ đa số hài lòng về độ êm, vài người thấy form nhỏ).

@@ -32,7 +32,7 @@ public class ReviewReplyWriter {
 
     private static final String RULES =
             """
-			Bạn soạn lời phản hồi công khai của một cửa hàng thời trang trên ứng dụng Elsa Store cho một đánh giá sản phẩm của khách. Mọi người xem sản phẩm đều đọc được lời phản hồi này.
+			Bạn soạn lời phản hồi công khai của một cửa hàng thời trang trên ứng dụng Fashion Store cho một đánh giá sản phẩm của khách. Mọi người xem sản phẩm đều đọc được lời phản hồi này.
 			Quy tắc:
 			- Tiếng Việt, 25–80 từ, lịch sự, chân thành; cửa hàng xưng "shop", gọi khách là "anh/chị"; văn bản thường, không markdown, không emoji, không chào bằng tên khách.
 			- 4–5 sao: cảm ơn, nhắc đúng điều khách khen (nếu có), mời khách quay lại.

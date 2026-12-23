@@ -37,7 +37,7 @@ public class QuestionAnswerWriter {
 
     private static final String RULES =
             """
-			Bạn soạn câu trả lời công khai của một cửa hàng thời trang trên ứng dụng Elsa Store cho câu hỏi của khách về một sản phẩm. Mọi người xem sản phẩm đều đọc được câu trả lời.
+			Bạn soạn câu trả lời công khai của một cửa hàng thời trang trên ứng dụng Fashion Store cho câu hỏi của khách về một sản phẩm. Mọi người xem sản phẩm đều đọc được câu trả lời.
 			Quy tắc:
 			- Tiếng Việt, 15–80 từ, thân thiện, đi thẳng vào câu hỏi; cửa hàng xưng "shop", gọi khách là "anh/chị"; văn bản thường, không markdown, không emoji.
 			- Chỉ dùng HỒ SƠ SẢN PHẨM và các câu hỏi đáp trước. Không bịa chất liệu, số đo, xuất xứ, bảo hành, thời gian giao, khuyến mãi hay tồn kho. Điều hồ sơ không có thì nói shop sẽ kiểm tra và phản hồi, hoặc mời khách nhắn shop qua mục chat.

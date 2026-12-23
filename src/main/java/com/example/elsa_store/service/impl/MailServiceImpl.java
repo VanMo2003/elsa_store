@@ -26,7 +26,7 @@ import java.io.UnsupportedEncodingException;
 @Service
 public class MailServiceImpl implements MailService {
 
-    private static final String BRAND = "Elsa Store";
+    private static final String BRAND = "Fashion Store";
 
     private static final String TEMPLATE =
             """
@@ -41,7 +41,7 @@ public class MailServiceImpl implements MailService {
                 <tr><td align="center">
                 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%%;max-width:560px;background:#FFFFFF;border-radius:16px;overflow:hidden">
                     <tr><td style="background:#E64A19;padding:24px 32px;color:#FFFFFF">
-                    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#FFD9CC">Elsa Store &middot; Fashion</div>
+                    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#FFD9CC">Fashion Store</div>
                     <div style="font-size:22px;line-height:30px;font-weight:bold;margin-top:6px">%s</div>
                     </td></tr>
                     <tr><td style="padding:28px 32px 8px;font-size:15px;line-height:23px">
@@ -50,10 +50,10 @@ public class MailServiceImpl implements MailService {
                     </td></tr>
                     %s
                     <tr><td style="padding:20px 32px 8px">
-                    <a href="%s" style="display:inline-block;background:#E64A19;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:10px">Mở ứng dụng Elsa Store</a>
+                    <a href="%s" style="display:inline-block;background:#E64A19;color:#FFFFFF;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 24px;border-radius:10px">Mở ứng dụng Fashion Store</a>
                     </td></tr>
                     <tr><td style="padding:12px 32px 28px;font-size:13px;line-height:20px;color:#616161">
-                    Hãy mở email này trên điện thoại đã cài Elsa Store. Tài khoản của bạn vẫn được lưu đăng nhập trong ứng dụng nên không cần đăng nhập lại.<br>
+                    Hãy mở email này trên điện thoại đã cài Fashion Store. Tài khoản của bạn vẫn được lưu đăng nhập trong ứng dụng nên không cần đăng nhập lại.<br>
                     <span style="color:#9E9E9E">Nếu nút không hoạt động, mở liên kết: %s</span>
                     </td></tr>
                 </table>
@@ -152,8 +152,8 @@ public class MailServiceImpl implements MailService {
             return;
         }
         String subject = review.approved()
-                ? "[Elsa Store] Cửa hàng của bạn đã được duyệt"
-                : "[Elsa Store] Hồ sơ cửa hàng chưa được duyệt";
+                ? "[Fashion Store] Cửa hàng của bạn đã được duyệt"
+                : "[Fashion Store] Hồ sơ cửa hàng chưa được duyệt";
         JavaMailSender sender = mailSender.getIfAvailable();
         if (sender == null || username.isBlank()) {
             log.info("Mail is not configured (MAIL_USERNAME) - skipped \"{}\" to {}", subject, review.email());
@@ -198,18 +198,18 @@ public class MailServiceImpl implements MailService {
                 <tr><td align="center">
                 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%%;max-width:560px;background:#FFFFFF;border-radius:16px;overflow:hidden">
                     <tr><td style="background:#E64A19;padding:24px 32px;color:#FFFFFF">
-                    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#FFD9CC">Elsa Store &middot; Fashion</div>
+                    <div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#FFD9CC">Fashion Store</div>
                     <div style="font-size:22px;line-height:30px;font-weight:bold;margin-top:6px">Mã khôi phục mật khẩu</div>
                     </td></tr>
                     <tr><td style="padding:28px 32px 8px;font-size:15px;line-height:23px">
                     <p style="margin:0 0 12px">Chào %s,</p>
-                    <p style="margin:0">Bạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu cho tài khoản <b>%s</b>. Nhập mã dưới đây trong ứng dụng Elsa Store:</p>
+                    <p style="margin:0">Bạn (hoặc ai đó) vừa yêu cầu đặt lại mật khẩu cho tài khoản <b>%s</b>. Nhập mã dưới đây trong ứng dụng Fashion Store:</p>
                     </td></tr>
                     <tr><td align="center" style="padding:20px 32px">
                     <div style="display:inline-block;background:#FFF3EE;border-radius:12px;padding:16px 28px;font-size:34px;letter-spacing:10px;font-weight:bold;color:#E64A19">%s</div>
                     </td></tr>
                     <tr><td style="padding:0 32px 28px;font-size:13px;line-height:20px;color:#616161">
-                    Mã có hiệu lực trong %d phút và chỉ dùng được một lần. Không chia sẻ mã cho bất kỳ ai, kể cả nhân viên Elsa Store.<br>
+                    Mã có hiệu lực trong %d phút và chỉ dùng được một lần. Không chia sẻ mã cho bất kỳ ai, kể cả nhân viên Fashion Store.<br>
                     Nếu bạn không yêu cầu, hãy bỏ qua email này — mật khẩu của bạn vẫn giữ nguyên.
                     </td></tr>
                 </table>
@@ -221,7 +221,7 @@ public class MailServiceImpl implements MailService {
 
     @Override
     public void sendPasswordReset(PasswordResetRequestedEvent event) {
-        String subject = "[Elsa Store] Mã khôi phục mật khẩu: " + event.code();
+        String subject = "[Fashion Store] Mã khôi phục mật khẩu: " + event.code();
         JavaMailSender sender = mailSender.getIfAvailable();
         if (sender == null || username.isBlank()) {
             // Chỉ xảy ra khi phát triển (chưa có SMTP): ghi mã ra log để còn thử được luồng quên mật khẩu.
@@ -254,42 +254,42 @@ public class MailServiceImpl implements MailService {
         return switch (type) {
             case ORDER_PLACED ->
                 new Copy(
-                        "[Elsa Store] Đặt hàng thành công - " + code,
+                        "[Fashion Store] Đặt hàng thành công - " + code,
                         "Đặt hàng thành công",
-                        "Cảm ơn bạn đã đặt hàng tại Elsa Store. Đơn " + code
+                        "Cảm ơn bạn đã đặt hàng tại Fashion Store. Đơn " + code
                                 + " đã được ghi nhận và đang chờ xác nhận.");
             case ORDER_CONFIRMED ->
                 new Copy(
-                        "[Elsa Store] Đơn hàng " + code + " đã được xác nhận",
+                        "[Fashion Store] Đơn hàng " + code + " đã được xác nhận",
                         "Đơn hàng đã được xác nhận",
                         "Đơn " + code + " đã được xác nhận và đang được chuẩn bị.");
             case ORDER_SHIPPING ->
                 new Copy(
-                        "[Elsa Store] Đơn hàng " + code + " đang được giao",
+                        "[Fashion Store] Đơn hàng " + code + " đang được giao",
                         "Đơn hàng đang được giao",
                         "Đơn " + code + " đã được giao cho "
                                 + (event.tracking() == null ? "đơn vị vận chuyển" : event.tracking())
                                 + ". Bạn chú ý điện thoại để nhận hàng nhé.");
             case ORDER_CANCELLED ->
                 new Copy(
-                        "[Elsa Store] Đơn hàng " + code + " đã bị huỷ",
+                        "[Fashion Store] Đơn hàng " + code + " đã bị huỷ",
                         "Đơn hàng đã bị huỷ",
                         "Đơn " + code + " đã bị huỷ"
                                 + (event.cancelReason() == null ? "" : " (lý do: " + event.cancelReason() + ")")
-                                + ". Nếu cần hỗ trợ, hãy liên hệ Elsa Store.");
+                                + ". Nếu cần hỗ trợ, hãy liên hệ Fashion Store.");
             case ORDER_COMPLETED ->
                 new Copy(
-                        "[Elsa Store] Đơn hàng " + code + " đã hoàn thành",
+                        "[Fashion Store] Đơn hàng " + code + " đã hoàn thành",
                         "Đơn hàng đã hoàn thành",
-                        "Đơn " + code + " đã hoàn thành. Cảm ơn bạn đã mua sắm tại Elsa Store.");
+                        "Đơn " + code + " đã hoàn thành. Cảm ơn bạn đã mua sắm tại Fashion Store.");
             case PAYMENT_SUCCESS ->
                 new Copy(
-                        "[Elsa Store] Thanh toán thành công - " + code,
+                        "[Fashion Store] Thanh toán thành công - " + code,
                         "Thanh toán thành công",
-                        "Elsa Store đã nhận được thanh toán cho đơn " + code + ".");
+                        "Fashion Store đã nhận được thanh toán cho đơn " + code + ".");
             case PAYMENT_FAILED ->
                 new Copy(
-                        "[Elsa Store] Thanh toán chưa thành công - " + code,
+                        "[Fashion Store] Thanh toán chưa thành công - " + code,
                         "Thanh toán chưa thành công",
                         "Thanh toán cho đơn " + code + " chưa thành công. Bạn có thể mở ứng dụng để thử thanh toán lại.");
             // Thông báo nội bộ (đơn mới cho cửa hàng, hồ sơ cửa hàng cho ADMIN) chỉ hiện trong app, không gửi email đơn hàng.

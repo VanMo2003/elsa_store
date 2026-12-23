@@ -80,7 +80,7 @@ class MailServiceImplTest {
         ArgumentCaptor<MimeMessage> sent = ArgumentCaptor.forClass(MimeMessage.class);
         verify(sender).send(sent.capture());
         MimeMessage message = sent.getValue();
-        assertEquals("[Elsa Store] Đặt hàng thành công - ORD-1768188571731", message.getSubject());
+        assertEquals("[Fashion Store] Đặt hàng thành công - ORD-1768188571731", message.getSubject());
 
         String body = textOf(message);
         assertTrue(body.contains("ORD-1768188571731"));
@@ -125,7 +125,7 @@ class MailServiceImplTest {
         verify(sender, org.mockito.Mockito.times(2)).send(sent.capture());
         String cancelled = textOf(sent.getAllValues().get(0));
         assertTrue(cancelled.contains("lý do: Hết size &lt;42&gt;"), "lý do huỷ phải có và được escape HTML");
-        assertEquals("[Elsa Store] Đơn hàng ORD-1768188571731 đang được giao", sent.getAllValues().get(1).getSubject());
+        assertEquals("[Fashion Store] Đơn hàng ORD-1768188571731 đang được giao", sent.getAllValues().get(1).getSubject());
         assertTrue(textOf(sent.getAllValues().get(1)).contains("đơn vị vận chuyển"), "chưa có mã thì viết chung chung");
     }
 
@@ -169,14 +169,14 @@ class MailServiceImplTest {
         ArgumentCaptor<MimeMessage> sent = ArgumentCaptor.forClass(MimeMessage.class);
         verify(sender, org.mockito.Mockito.times(2)).send(sent.capture());
         MimeMessage rejected = sent.getAllValues().get(0);
-        assertEquals("[Elsa Store] Hồ sơ cửa hàng chưa được duyệt", rejected.getSubject());
+        assertEquals("[Fashion Store] Hồ sơ cửa hàng chưa được duyệt", rejected.getSubject());
         String rejectedBody = textOf(rejected);
         assertTrue(rejectedBody.contains("Thiếu giấy phép kinh doanh"), "phải nêu lý do từ chối");
         assertTrue(rejectedBody.contains("Cửa hàng &lt;Giày&gt;"), "tên cửa hàng phải được escape HTML");
         assertTrue(rejectedBody.contains("/app-links/store-status"));
 
         MimeMessage approved = sent.getAllValues().get(1);
-        assertEquals("[Elsa Store] Cửa hàng của bạn đã được duyệt", approved.getSubject());
+        assertEquals("[Fashion Store] Cửa hàng của bạn đã được duyệt", approved.getSubject());
         assertTrue(!textOf(approved).contains("Lý do từ chối"));
     }
 

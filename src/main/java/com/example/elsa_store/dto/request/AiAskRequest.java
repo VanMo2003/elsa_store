@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.*;
 import java.util.List;
 
-/** Hỏi trợ lý mua sắm Elsa (không cần mở cuộc trò chuyện): app giữ lịch sử và gửi kèm vài lượt gần nhất. */
+/** Hỏi trợ lý mua sắm Fashion Store (không cần mở cuộc trò chuyện): app giữ lịch sử và gửi kèm vài lượt gần nhất. */
 @Getter
 @Setter
 @NoArgsConstructor

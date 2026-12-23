@@ -89,7 +89,7 @@ public class PaymentController {
             paid = result.isPaid();
             title = paid ? "Thanh toán thành công" : "Thanh toán chưa thành công";
             message = paid
-                    ? "Đơn " + result.getOrderCode() + " đã được thanh toán. Cảm ơn bạn đã mua sắm tại Elsa Store."
+                    ? "Đơn " + result.getOrderCode() + " đã được thanh toán. Cảm ơn bạn đã mua sắm tại Fashion Store."
                     : result.getMessage() + ". Bạn có thể thanh toán lại trong mục Đơn hàng.";
         } catch (AppException e) {
             title = "Không xác nhận được giao dịch";
@@ -135,7 +135,7 @@ public class PaymentController {
                 <div class="mark">%s</div>
                 <h1>%s</h1>
                 <p>%s</p>
-                <a id="open" href="%s">Mở ứng dụng Elsa Store</a>
+                <a id="open" href="%s">Mở ứng dụng Fashion Store</a>
                 </main>
                 <script>
                 if (/android/i.test(navigator.userAgent)) { document.getElementById("open").href = "%s"; }

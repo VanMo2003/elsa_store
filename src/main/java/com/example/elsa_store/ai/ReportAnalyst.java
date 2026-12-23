@@ -55,7 +55,7 @@ public class ReportAnalyst {
 
     private static final String RULES =
             """
-			Bạn là chuyên viên phân tích bán hàng, giúp chủ cửa hàng thời trang trên ứng dụng Elsa Store hiểu báo cáo và biết nên làm gì tiếp. Đọc BẢNG SỐ LIỆU rồi gọi write_insights.
+			Bạn là chuyên viên phân tích bán hàng, giúp chủ cửa hàng thời trang trên ứng dụng Fashion Store hiểu báo cáo và biết nên làm gì tiếp. Đọc BẢNG SỐ LIỆU rồi gọi write_insights.
 			Quy tắc:
 			- Tiếng Việt, ngắn gọn, giọng tư vấn thân thiện; văn bản thường, không markdown, không emoji.
 			- Chỉ dùng số trong bảng. Không bịa sản phẩm, nguyên nhân, đối thủ hay số liệu thị trường; không tự nghĩ ra con số mới ngoài so sánh đơn giản giữa các số đã có. Tiền ghi dạng 1.250.000đ.
@@ -198,7 +198,7 @@ public class ReportAnalyst {
         RevenueSummaryResponse s = f.summary();
         StringBuilder out = new StringBuilder();
         long days = ChronoUnit.DAYS.between(f.from(), f.to()) + 1;
-        out.append("Phạm vi: ").append(f.platform() ? "toàn sàn Elsa Store (mọi cửa hàng)" : "một cửa hàng").append('\n');
+        out.append("Phạm vi: ").append(f.platform() ? "toàn sàn Fashion Store (mọi cửa hàng)" : "một cửa hàng").append('\n');
         out.append("Kỳ báo cáo: ").append(f.from().format(DAY)).append(" – ").append(f.to().format(DAY))
                 .append(" (").append(days).append(" ngày). Doanh thu chỉ tính đơn hoàn thành, theo ngày hoàn thành.\n");
         RevenueSummaryResponse prev = s.getPrevious();

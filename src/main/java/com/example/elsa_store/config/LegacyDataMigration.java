@@ -31,7 +31,7 @@ import java.util.List;
 public class LegacyDataMigration implements ApplicationRunner {
 
     static final String DEFAULT_OWNER = "owner123";
-    static final String DEFAULT_STORE_NAME = "Elsa Store";
+    static final String DEFAULT_STORE_NAME = "Fashion Store";
 
     private final JdbcTemplate jdbc;
     private final StoreRepository storeRepository;
@@ -65,7 +65,7 @@ public class LegacyDataMigration implements ApplicationRunner {
         User owner = userRepository.findByUsername(DEFAULT_OWNER).orElseGet(() -> userRepository.save(User.builder()
                 .username(DEFAULT_OWNER)
                 .password(passwordEncoder.encode(DEFAULT_OWNER))
-                .fullName("Chủ cửa hàng Elsa")
+                .fullName("Chủ cửa hàng Fashion Store")
                 .role(Role.STORE_OWNER)
                 .enabled(true)
                 .build()));

@@ -63,7 +63,7 @@ class OrderNotificationServiceImplTest {
                 .build();
         order.setId(99L);
         order.setCustomer(Customer.builder().user(buyer).build());
-        Store store = Store.builder().name("Elsa Store").build();
+        Store store = Store.builder().name("Fashion Store").build();
         store.setId(5L);
         order.setStore(store);
         return order;

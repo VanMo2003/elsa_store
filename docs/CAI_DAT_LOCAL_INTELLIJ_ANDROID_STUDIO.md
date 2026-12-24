@@ -204,38 +204,28 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; . C:\elsa\setup\env.ps1
 & $Mysql @Db -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='tudo_db'"
 ```
 
-### Dữ liệu mẫu `db.sql`
+### Dữ liệu mẫu
 
-File `db.sql` (50 sản phẩm, một cửa hàng, vài khách) **không nằm trong repo**, người gửi dự án đưa riêng. Tìm trên máy:
-
-```powershell
-Get-ChildItem "$env:USERPROFILE\Downloads","$env:USERPROFILE\Desktop","$env:USERPROFILE\Documents",'C:\elsa' -Filter db.sql -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object FullName, Length
-```
-
-- **Có file** và số bảng ở lệnh trên là `0` → nạp như dưới đây. `db.sql` xoá và tạo lại bảng, nên **không nạp** khi
-  `tudo_db` đã có dữ liệu mà chưa hỏi người dùng.
-- **Không có file** → báo người dùng xin `db.sql` từ người gửi. Trong lúc chờ vẫn làm tiếp được: app chạy với CSDL trống,
-  chỉ có tài khoản `admin123`, trang chủ chưa có sản phẩm. Muốn nạp sau thì dừng BE, chạy
-  `DROP DATABASE tudo_db` (hỏi người dùng trước), tạo lại rồi nạp.
+Dữ liệu mẫu có sẵn trong repo BE: `docs/db.sql` (một cửa hàng, 50 sản phẩm, vài khách và đơn hàng; tên, email, số điện
+thoại, địa chỉ đều là giả). File này xoá và tạo lại bảng, nên chỉ nạp khi lệnh trên in ra `0`. `tudo_db` đã có bảng thì hỏi
+người dùng trước.
 
 ```powershell
 Set-ExecutionPolicy Bypass -Scope Process -Force; . C:\elsa\setup\env.ps1
-Copy-Item '<đường dẫn db.sql vừa tìm được>' C:\elsa\db.sql
-& $Mysql @Db tudo_db -e "source C:/elsa/db.sql"
-# Mật khẩu gốc của owner123 không được ghi lại: đặt thành 123456 (giống user01) trên máy này.
-& $Mysql @Db tudo_db -e "UPDATE users u JOIN (SELECT password AS p FROM users WHERE username='user01') x SET u.password = x.p WHERE u.username='owner123'"
+& $Mysql @Db tudo_db -e "source $($Root.Replace('\','/'))/elsa_store/docs/db.sql"
 & $Mysql @Db -N -e "SELECT COUNT(*) FROM tudo_db.products"
 ```
 
-**Kiểm tra:** dòng cuối in ra `50`. Ảnh sản phẩm đã có sẵn trong repo BE (`uploads/products`).
+**Kiểm tra:** dòng cuối in ra `50`. Ảnh sản phẩm cũng có sẵn trong repo BE (`uploads/products`).
 
 Tài khoản dùng thử:
 
-| Vai trò | Tài khoản | Mật khẩu | Có khi |
-|---|---|---|---|
-| Quản trị | `admin123` | `admin123` | Luôn có (BE tự tạo) |
-| Chủ cửa hàng | `owner123` | `123456` | Đã nạp `db.sql` |
-| Khách | `user01`, `user02`, `user03` | `123456` | Đã nạp `db.sql` |
+| Vai trò | Tài khoản | Mật khẩu |
+|---|---|---|
+| Quản trị | `admin123` | `admin123` |
+| Chủ cửa hàng | `owner123` | `123456` |
+| Nhân viên cửa hàng | `nv4500` | `123456` |
+| Khách | `user01`, `user02`, `user03` | `123456` |
 
 ---
 
@@ -311,10 +301,10 @@ DB_URL=jdbc:mysql://localhost:3306/tudo_db?useSSL=false&allowPublicKeyRetrieval=
 BE sẵn sàng khi cửa sổ Run có dòng `Started ElsaStoreApplication`. Cảnh báo `JWT_SIGNER_KEY is not set` là bình thường khi
 chạy local.
 
-**Kiểm tra** (Claude chạy; `owner123`, `user01` chỉ có khi đã nạp `db.sql`):
+**Kiểm tra** (Claude chạy):
 
 ```powershell
-foreach ($a in @(@('admin123','admin123'), @('owner123','123456'), @('user01','123456'))) {
+foreach ($a in @(@('admin123','admin123'), @('owner123','123456'), @('nv4500','123456'), @('user01','123456'))) {
     $body = @{ username = $a[0]; password = $a[1] } | ConvertTo-Json -Compress
     try { $r = Invoke-RestMethod -Method Post -Uri 'http://localhost:8080/tudo/api/auth/login' -ContentType 'application/json' -Body $body; "$($a[0]): $([bool]$r.data.accessToken)" }
     catch { "$($a[0]): LOI - $($_.Exception.Message)" }
@@ -322,7 +312,7 @@ foreach ($a in @(@('admin123','admin123'), @('owner123','123456'), @('user01','1
 "san pham: " + (Invoke-RestMethod 'http://localhost:8080/tudo/api/products?page=0&size=100').data.Count
 ```
 
-Phải ra `True` và `san pham: 50` (CSDL trống thì chỉ `admin123` là `True`, sản phẩm `0`).
+Cả bốn tài khoản phải ra `True`, dòng cuối là `san pham: 50`.
 
 ---
 
@@ -466,7 +456,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; . C:\elsa\setup\env.ps1
 & "$Sdk\platform-tools\adb.exe" pull /sdcard/man_hinh.png C:\elsa\man_hinh.png
 ```
 
-App mở trang chủ có sản phẩm và ảnh (nếu đã nạp `db.sql`), đăng nhập `user01` / `123456` hoặc `admin123` / `admin123`
+App mở trang chủ có sản phẩm và ảnh, đăng nhập `user01` / `123456` hoặc `admin123` / `admin123`
 được. App tự gọi BE qua `http://10.0.2.2:8080/tudo/api` nên không phải cấu hình địa chỉ. Địa chỉ đang dùng xem ở
 **Cài đặt → Máy chủ** trong app.
 
@@ -477,7 +467,7 @@ App mở trang chủ có sản phẩm và ảnh (nếu đã nạp `db.sql`), đ�
 - [ ] BE chạy từ IntelliJ, có dòng `Started ElsaStoreApplication`.
 - [ ] Đăng nhập qua API trả `True`.
 - [ ] App chạy từ Android Studio trên máy ảo và đăng nhập được.
-- [ ] Đã nạp `db.sql`, hoặc đã báo người dùng là còn thiếu file này.
+- [ ] Trang chủ có sản phẩm và ảnh.
 
 Báo lại người dùng: các tài khoản ở Bước 4, phần nào chưa làm được, và cách chạy những lần sau: **IntelliJ** → Run
 *Fashion Store BE* → **Android Studio** → bật máy ảo → Run *main.dart*. MySQL tự chạy cùng Windows.
@@ -545,4 +535,4 @@ Chi tiết: `docs/HUONG_DAN_CAI_DAT.md` và `README.md` trong repo BE.
 | Máy ảo không lên | Xem lại `-accel-check` ở Bước 6.4 |
 | Tên người dùng Windows có dấu, máy ảo lỗi đường dẫn | Đặt biến `ANDROID_AVD_HOME=C:\Android\avd` (User), tạo lại máy ảo |
 | App báo mất kết nối | BE chưa chạy, hoặc cổng / đường dẫn hai bên không khớp (xem **Kiểm tra** ở Bước 3) |
-| Trang chủ không có sản phẩm | Chưa nạp `db.sql` (Bước 4) |
+| Trang chủ không có sản phẩm | Chưa nạp dữ liệu mẫu `docs/db.sql` (Bước 4) |
